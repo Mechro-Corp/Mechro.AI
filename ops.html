@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechro — McElroy Diagnostic Operations Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1108;
+  --bg2: #221a0e;
+  --bg3: #2c2010;
+  --surface: #2e2210;
+  --surface2: #3a2c16;
+  --border: rgba(210,160,60,0.15);
+  --border2: rgba(210,160,60,0.3);
+  --accent: #D85A30;
+  --accent2: #F07040;
+  --gold: #C8941A;
+  --gold2: #E8B040;
+  --text: #F0E8D8;
+  --text2: #B8A888;
+  --text3: #7A6A50;
+  --green: #4A9B5A;
+  --green2: #6ABB7A;
+  --red: #C84040;
+  --amber: #D89020;
+  --radius: 6px;
+  --radius2: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+
+/* Layout */
+.app { display: grid; grid-template-columns: 220px 1fr; grid-template-rows: 52px 1fr; height: 100vh; }
+.topbar { grid-column: 1/-1; background: var(--bg2); border-bottom: 1px solid var(--border2); display: flex; align-items: center; padding: 0 20px; gap: 16px; }
+.logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.08em; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.logo-mark { width: 22px; height: 14px; display: flex; gap: 3px; align-items: flex-end; }
+.logo-mark span { background: var(--accent); border-radius: 1px; }
+.logo-mark span:nth-child(1) { width: 5px; height: 8px; }
+.logo-mark span:nth-child(2) { width: 5px; height: 14px; }
+.logo-mark span:nth-child(3) { width: 5px; height: 11px; }
+.topbar-client { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; letter-spacing: 0.05em; margin-left: 4px; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.live-badge { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--green2); font-family: 'DM Mono', monospace; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green2); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+.topbar-time { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+/* Sidebar */
+.sidebar { background: var(--bg2); border-right: 1px solid var(--border); padding: 16px 0; overflow-y: auto; }
+.nav-section { padding: 0 12px 8px; font-size: 9px; font-family: 'DM Mono', monospace; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 16px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 16px; cursor: pointer; font-size: 13px; color: var(--text2); transition: all 0.15s; border-left: 2px solid transparent; }
+.nav-item:hover { background: var(--surface); color: var(--text); }
+.nav-item.active { background: var(--surface); color: var(--text); border-left-color: var(--accent); }
+.nav-item .icon { width: 16px; height: 16px; opacity: 0.7; flex-shrink: 0; }
+.nav-item.active .icon { opacity: 1; }
+.nav-badge { margin-left: auto; background: var(--accent); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 10px; font-family: 'DM Mono', monospace; }
+.nav-badge.amber { background: var(--amber); }
+
+/* Main */
+.main { overflow-y: auto; background: var(--bg); }
+.view { display: none; padding: 24px; }
+.view.active { display: block; }
+
+/* Page header */
+.page-header { margin-bottom: 24px; }
+.page-title { font-family: 'Syne', sans-serif; font-weight: 600; font-size: 20px; color: var(--text); margin-bottom: 4px; }
+.page-sub { font-size: 13px; color: var(--text3); }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius2); padding: 14px 16px; }
+.stat-label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--text); line-height: 1; }
+.stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.stat-val.green { color: var(--green2); }
+.stat-val.amber { color: var(--gold2); }
+.stat-val.red { color: var(--accent); }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius2); padding: 18px 20px; margin-bottom: 16px; }
+.card-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.card-title .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* Intake form */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); padding: 9px 12px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.15s; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+.field textarea { min-height: 90px; resize: vertical; line-height: 1.6; }
+.field select option { background: var(--bg3); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* Buttons */
+.btn { padding: 10px 18px; border-radius: var(--radius); font-size: 13px; font-weight: 500; cursor: pointer; border: none; transition: all 0.15s; font-family: 'DM Sans', sans-serif; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
+.btn-secondary:hover { background: var(--surface2); color: var(--text); }
+.btn-ghost { background: transparent; color: var(--text3); padding: 6px 10px; font-size: 12px; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-green:hover { background: var(--green2); }
+.btn-amber { background: var(--amber); color: #fff; }
+
+/* Diagnosis output */
+.diag-stream { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius2); padding: 18px; margin-top: 16px; min-height: 80px; font-size: 13px; line-height: 1.7; color: var(--text2); font-family: 'DM Sans', sans-serif; display: none; }
+.diag-stream.active { display: block; }
+.diag-stream .thinking { color: var(--text3); font-style: italic; display: flex; align-items: center; gap: 8px; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--border2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hypothesis cards */
+.hyp-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.hyp-card { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.hyp-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.hyp-rank { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text3); background: var(--surface2); padding: 2px 7px; border-radius: 4px; }
+.hyp-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.conf-bar { height: 3px; background: var(--bg2); border-radius: 2px; margin-bottom: 8px; overflow: hidden; }
+.conf-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+.hyp-action { font-size: 12px; color: var(--text3); line-height: 1.6; }
+.hyp-parts { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.part-tag { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--gold2); background: rgba(200,148,26,0.12); border: 1px solid rgba(200,148,26,0.25); padding: 3px 8px; border-radius: 4px; cursor: pointer; }
+.part-tag:hover { background: rgba(200,148,26,0.2); }
+
+/* Signal grid */
+.signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.signal-item { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.signal-key { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.signal-val { font-size: 12px; color: var(--text); font-weight: 500; }
+
+/* Ticket list */
+.ticket-list { display: flex; flex-direction: column; gap: 8px; }
+.ticket-row { display: grid; grid-template-columns: 80px 1fr 120px 100px 90px; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: border-color 0.15s; font-size: 12px; }
+.ticket-row:hover { border-color: var(--border2); }
+.ticket-id { font-family: 'DM Mono', monospace; color: var(--gold2); font-size: 11px; }
+.ticket-desc { color: var(--text); }
+.ticket-machine { color: var(--text3); }
+.status-pill { font-size: 10px; font-family: 'DM Mono', monospace; padding: 3px 8px; border-radius: 10px; text-align: center; }
+.status-open { background: rgba(216,90,48,0.2); color: var(--accent2); }
+.status-diag { background: rgba(200,148,26,0.2); color: var(--gold2); }
+.status-resolved { background: rgba(74,155,90,0.2); color: var(--green2); }
+.status-escalated { background: rgba(180,60,60,0.2); color: #FF8080; }
+.ticket-time { color: var(--text3); font-family: 'DM Mono', monospace; font-size: 10px; text-align: right; }
+.ticket-list-header { display: grid; grid-template-columns: 80px 1fr 120px 100px 90px; gap: 12px; padding: 8px 16px; font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Parts panel */
+.parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.part-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius2); padding: 14px; }
+.part-num { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gold2); margin-bottom: 6px; }
+.part-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.part-machine { font-size: 11px; color: var(--text3); margin-bottom: 10px; }
+.part-stock { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.stock-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.in-stock { background: var(--green2); }
+.low-stock { background: var(--amber); }
+.no-stock { background: var(--red); }
+
+/* Escalation */
+.esc-form { display: flex; flex-direction: column; gap: 14px; }
+.esc-level { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.esc-option { border: 1px solid var(--border2); border-radius: var(--radius); padding: 14px; cursor: pointer; transition: all 0.15s; }
+.esc-option:hover, .esc-option.selected { border-color: var(--accent); background: rgba(216,90,48,0.08); }
+.esc-option-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+.esc-option-sub { font-size: 11px; color: var(--text3); }
+.esc-option-eta { font-size: 11px; color: var(--gold2); margin-top: 6px; font-family: 'DM Mono', monospace; }
+
+/* Dashboard charts */
+.dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.chart-area { height: 120px; display: flex; align-items: flex-end; gap: 6px; padding: 8px 0 4px; }
+.bar-col { flex: 1; background: rgba(216,90,48,0.3); border-radius: 3px 3px 0 0; position: relative; min-height: 4px; transition: height 0.6s ease; }
+.bar-col:hover { background: rgba(216,90,48,0.6); }
+.bar-label { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; font-family: 'DM Mono', monospace; color: var(--text3); white-space: nowrap; }
+.trend-line { height: 80px; position: relative; margin-top: 12px; }
+
+/* Scroll */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab { padding: 9px 16px; font-size: 12px; cursor: pointer; color: var(--text3); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+.tab:hover { color: var(--text2); }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+
+/* AI chat */
+.chat-messages { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 12px; }
+.chat-msg { display: flex; gap: 10px; align-items: flex-start; }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-av { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex-shrink: 0; }
+.chat-av.ai { background: rgba(216,90,48,0.2); color: var(--accent2); }
+.chat-av.user { background: rgba(200,148,26,0.2); color: var(--gold2); font-family: 'DM Mono', monospace; }
+.chat-bubble { max-width: 80%; padding: 10px 13px; border-radius: var(--radius2); font-size: 13px; line-height: 1.65; }
+.chat-bubble.ai { background: var(--surface2); color: var(--text2); border-top-left-radius: 3px; }
+.chat-bubble.user { background: rgba(216,90,48,0.15); color: var(--text); border-top-right-radius: 3px; }
+.chat-input-row { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid var(--border); padding-top: 12px; }
+.chat-input { flex: 1; background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); padding: 9px 12px; color: var(--text); font-size: 13px; font-family: 'DM Sans', sans-serif; outline: none; }
+.chat-input:focus { border-color: var(--accent); }
+
+/* Notice */
+.notice { background: rgba(200,148,26,0.1); border: 1px solid rgba(200,148,26,0.25); border-radius: var(--radius); padding: 10px 14px; font-size: 12px; color: var(--gold2); margin-bottom: 16px; }
+.notice.red { background: rgba(216,90,48,0.1); border-color: rgba(216,90,48,0.25); color: var(--accent2); }
+.notice.green { background: rgba(74,155,90,0.1); border-color: rgba(74,155,90,0.25); color: var(--green2); }
+
+/* Empty state */
+.empty { text-align: center; padding: 40px 20px; color: var(--text3); font-size: 13px; }
+.empty-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.4; }
+
+.separator { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark"><span></span><span></span><span></span></div>
+    MECHRO
+  </div>
+  <span class="topbar-client">// McElroy Manufacturing · Tulsa, OK</span>
+  <div class="topbar-right">
+    <div class="live-badge"><div class="live-dot"></div>LIVE OPS</div>
+    <div class="topbar-time" id="clockDisplay">--:--:--</div>
+    <a href="index.html" class="btn btn-secondary" style="margin-left: 10px; text-decoration: none;">AI Diagnostic Agent</a>
+  </div>
+</header>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+  <div class="nav-section">Operations</div>
+  <div class="nav-item active" onclick="showView('dashboard')">
+    Dashboard
+  </div>
+  <div class="nav-item" onclick="showView('intake')">
+    New Case
+  </div>
+  <div class="nav-item" onclick="showView('tickets')">
+    All Cases
+    <span class="nav-badge" id="openBadge">3</span>
+  </div>
+
+  <div class="nav-section">Tools</div>
+  <div class="nav-item" onclick="showView('diagnose')">
+    AI Diagnostics
+  </div>
+  <div class="nav-item" onclick="showView('parts')">
+    Parts Lookup
+  </div>
+  <div class="nav-item" onclick="showView('escalate')">
+    Escalation
+    <span class="nav-badge amber" id="escBadge">1</span>
+  </div>
+
+  <div class="nav-section">Knowledge</div>
+  <div class="nav-item" onclick="showView('kb')">
+    Knowledge Base
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- DASHBOARD -->
+  <div id="view-dashboard" class="view active">
+    <div class="page-header">
+      <div class="page-title">Operations Overview</div>
+      <div class="page-sub">McElroy Manufacturing · Real-time diagnostic intelligence</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">Open Cases</div>
+        <div class="stat-val red" id="dash-open">3</div>
+        <div class="stat-sub">↑2 from yesterday</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avg. Diagnosis Time</div>
+        <div class="stat-val amber">4.2<span style="font-size:14px;color:var(--text3)"> min</span></div>
+        <div class="stat-sub">↓18% vs manual</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Resolved Today</div>
+        <div class="stat-val green" id="dash-resolved">7</div>
+        <div class="stat-sub">92% first-contact fix</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Downtime Prevented</div>
+        <div class="stat-val">$<span id="dash-savings">2.1</span>M</div>
+        <div class="stat-sub">Est. this month</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-title"><div class="dot"></div>Cases by Machine Type — Last 30 Days</div>
+        <div class="chart-area" id="machineChart"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="dot"></div>Top Failure Categories</div>
+        <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;" id="failureChart"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="dot"></div>Recent Activity</div>
+      <div class="ticket-list-header">
+        <span>ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Time</span>
+      </div>
+      <div class="ticket-list" id="recentTickets"></div>
+    </div>
+  </div>
+
+  <!-- INTAKE -->
+  <div id="view-intake" class="view">
+    <div class="page-header">
+      <div class="page-title">New Case Intake</div>
+      <div class="page-sub">Describe the issue — the AI agent will extract a structured diagnostic profile</div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 380px; gap:20px;">
+      <div>
+        <div class="card">
+          <div class="card-title"><div class="dot"></div>Case Details</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Machine Model</label>
+              <select id="intakeMachine">
+                <option value="">Select machine...</option>
+                <option>TracStar 28</option>
+                <option>TracStar 250</option>
+                <option>TracStar 412</option>
+                <option>TracStar 500</option>
+                <option>MegaMc</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Serial / Asset #</label>
+              <input type="text" id="intakeSerial" placeholder="MCE-XXXXXX" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Describe the issue in plain language</label>
+            <textarea id="intakeDesc" placeholder="e.g. The TracStar 500 is not holding fusion pressure..."></textarea>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:4px;">
+            <button class="btn btn-primary" id="intakeSubmitBtn" onclick="submitIntake()">Run AI Diagnosis →</button>
+            <button class="btn btn-secondary" onclick="clearIntake()">Clear</button>
+          </div>
+        </div>
+
+        <div class="diag-stream" id="diagStream">
+          <div class="thinking" id="diagThinking"><div class="spinner"></div>Analyzing case against McElroy knowledge base...</div>
+          <div id="diagOutput"></div>
+        </div>
+
+        <div id="hypSection" style="display:none;">
+          <div class="card" style="margin-top:16px;">
+            <div class="card-title"><div class="dot"></div>Ranked Failure Hypotheses</div>
+            <div class="hyp-list" id="hypList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL CASES -->
+  <div id="view-tickets" class="view">
+    <div class="page-header">
+      <div class="page-title">All Cases</div>
+      <div class="page-sub">Full issue pipeline — intake through resolution</div>
+    </div>
+    <div class="ticket-list-header">
+      <span>Case ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Opened</span>
+    </div>
+    <div class="ticket-list" id="allTickets"></div>
+  </div>
+
+  <!-- DIAGNOSE -->
+  <div id="view-diagnose" class="view">
+    <div class="page-header">
+      <div class="page-title">AI Diagnostic Agent</div>
+      <div class="page-sub">Ask anything about McElroy equipment</div>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="chat-messages" id="diagChatMessages"></div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="diagChatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendDiagChat()" />
+        <button class="btn btn-primary" onclick="sendDiagChat()">Ask →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTS -->
+  <div id="view-parts" class="view">
+    <div class="page-header">
+      <div class="page-title">Parts Lookup</div>
+      <div class="page-sub">Search McElroy parts catalog</div>
+    </div>
+    <div class="parts-grid" id="partsGrid"></div>
+  </div>
+
+  <!-- ESCALATION -->
+  <div id="view-escalate" class="view">
+    <div class="page-header">
+      <div class="page-title">Escalation Center</div>
+    </div>
+    <div class="card">
+       <div class="card-title"><div class="dot"></div>Select Escalation Level</div>
+       <div class="esc-level">
+          <div class="esc-option selected" id="escL1" onclick="selectEscLevel(1)">
+            <div class="esc-option-title">Senior Tech On-Site</div>
+          </div>
+          <div class="esc-option" id="escL2" onclick="selectEscLevel(2)">
+            <div class="esc-option-title">Tech Support</div>
+          </div>
+       </div>
+       <button class="btn btn-primary" style="margin-top: 15px;" onclick="submitEscalation()">Send Escalation</button>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE BASE -->
+  <div id="view-kb" class="view">
+    <div class="page-header">
+      <div class="page-title">Knowledge Base</div>
+    </div>
+    <div id="kbEntries"></div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// Mock Data and Logic
+const CASES = [
+  { id:'MCE-2026-0003', desc:'Hydraulic calibration failure', machine:'TracStar 618', status:'escalated', time:'47 min ago' },
+  { id:'MCE-2026-0007', desc:'Facer motor not spinning', machine:'PitBull 26', status:'open', time:'1.2 hrs ago' },
+];
+
+const PARTS = [
+  { num:'HYD-4401', name:'Seal Kit', machine:'TracStar 412/618', stock:'in', qty:4 },
+];
+
+const KB_ENTRIES = [
+  { id:'KB-001', title:'Seal wear pattern', fix:'Replace seal kit HYD-4401.', uses:18 },
+];
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+}
+
+function updateClock() {
+  document.getElementById('clockDisplay').textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+function renderDashboard() {
+  const machineChart = document.getElementById('machineChart');
+  machineChart.innerHTML = '<div class="bar-col" style="height:80px;"><span class="bar-label">TracStar</span></div>';
+  renderTicketList('recentTickets', CASES);
+}
+
+function renderTicketList(containerId, cases) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = cases.map(c => `
+    <div class="ticket-row">
+      <span class="ticket-id">${c.id}</span>
+      <span class="ticket-desc">${c.desc}</span>
+      <span class="ticket-machine">${c.machine}</span>
+      <span class="status-pill status-${c.status}">${c.status.toUpperCase()}</span>
+      <span class="ticket-time">${c.time}</span>
+    </div>`).join('');
+}
+
+function submitIntake() {
+  const stream = document.getElementById('diagStream');
+  stream.classList.add('active');
+  setTimeout(() => {
+    document.getElementById('diagThinking').style.display = 'none';
+    document.getElementById('diagOutput').innerHTML = 'Analysis complete. Issues detected in hydraulic seals.';
+    document.getElementById('hypSection').style.display = 'block';
+  }, 1000);
+}
+
+window.addEventListener('load', () => {
+  renderDashboard();
+  renderTicketList('allTickets', CASES);
+  showView('dashboard');
+});
+</script>
+</body>
+</html>
