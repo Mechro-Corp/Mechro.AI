@@ -431,19 +431,63 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
 </div>
 
 <script>
-// Mock Data and Logic
-const CASES = [
-  { id:'MCE-2026-0003', desc:'Hydraulic calibration failure', machine:'TracStar 618', status:'escalated', time:'47 min ago' },
-  { id:'MCE-2026-0007', desc:'Facer motor not spinning', machine:'PitBull 26', status:'open', time:'1.2 hrs ago' },
-];
+let CASES = [];
+let PARTS = [];
+let KB_ENTRIES = [];
 
-const PARTS = [
-  { num:'HYD-4401', name:'Seal Kit', machine:'TracStar 412/618', stock:'in', qty:4 },
-];
+function fmtDate(iso) {
+  if (!iso) return '--';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '--';
+  return d.toLocaleTimeString('en-US', { hour12: false });
+}
 
-const KB_ENTRIES = [
-  { id:'KB-001', title:'Seal wear pattern', fix:'Replace seal kit HYD-4401.', uses:18 },
-];
+function escHtml(s) {
+  return String(s ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function statusClass(status) {
+  if (status === 'diagnosed' || status === 'diagnosing') return 'status-diag';
+  if (status === 'resolved') return 'status-resolved';
+  if (status === 'escalated') return 'status-escalated';
+  return 'status-open';
+}
+
+async function loadData() {
+  try {
+    const dash = await fetch('http://localhost:8080/api/dashboard').then(r => r.json());
+    document.getElementById('dash-open').textContent = dash.open_cases;
+    document.getElementById('dash-resolved').textContent = dash.resolved_today;
+    document.getElementById('dash-savings').textContent = (dash.downtime_prevented_usd / 1000000).toFixed(1);
+
+    const cases = await fetch('http://localhost:8080/api/cases').then(r => r.json());
+    CASES = Array.isArray(cases.cases) ? cases.cases : [];
+    const openCount = CASES.filter(c => c.status === 'open' || c.status === 'diagnosing' || c.status === 'diagnosed').length;
+    const escalatedCount = CASES.filter(c => c.status === 'escalated').length;
+    document.getElementById('openBadge').textContent = String(openCount);
+    document.getElementById('escBadge').textContent = String(escalatedCount);
+    renderTicketList('recentTickets', CASES);
+    renderTicketList('allTickets', CASES);
+
+    const partsRes = await fetch('/api/parts').then(r => r.json());
+    PARTS = Array.isArray(partsRes.parts) ? partsRes.parts : [];
+    renderParts();
+
+    const kbRes = await fetch('/api/kb').then(r => r.json());
+    KB_ENTRIES = Array.isArray(kbRes.kb) ? kbRes.kb : [];
+    renderKB();
+
+    renderMachineChart(dash.machine_breakdown || []);
+    renderFailureChart(dash.failure_breakdown || []);
+  } catch (err) {
+    console.error("Mechro Server not available:", err);
+  }
+}
 
 function showView(id) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -467,27 +511,137 @@ function renderTicketList(containerId, cases) {
   const container = document.getElementById(containerId);
   container.innerHTML = cases.map(c => `
     <div class="ticket-row">
-      <span class="ticket-id">${c.id}</span>
-      <span class="ticket-desc">${c.desc}</span>
-      <span class="ticket-machine">${c.machine}</span>
-      <span class="status-pill status-${c.status}">${c.status.toUpperCase()}</span>
-      <span class="ticket-time">${c.time}</span>
+      <span class="ticket-id">${escHtml(c.id)}</span>
+      <span class="ticket-desc">${escHtml(c.description || '(no description)')}</span>
+      <span class="ticket-machine">${escHtml(c.machine || '--')}</span>
+      <span class="status-pill ${statusClass(c.status)}">${escHtml((c.status || 'open').toUpperCase())}</span>
+      <span class="ticket-time">${fmtDate(c.created_at)}</span>
     </div>`).join('');
 }
 
-function submitIntake() {
+function renderParts() {
+  const container = document.getElementById('partsGrid');
+  container.innerHTML = PARTS.map(p => {
+    const stockClass = p.stock_status === 'in' ? 'in-stock' : p.stock_status === 'low' ? 'low-stock' : 'no-stock';
+    return `
+      <div class="part-card">
+        <div class="part-num">${escHtml(p.number)}</div>
+        <div class="part-name">${escHtml(p.name)}</div>
+        <div class="part-machine">${escHtml(p.machine)}</div>
+        <div class="part-stock">
+          <span class="stock-dot ${stockClass}"></span>
+          <span>${escHtml(p.stock_status)} (${escHtml(p.qty_in_stock)})</span>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderKB() {
+  const container = document.getElementById('kbEntries');
+  if (!KB_ENTRIES.length) {
+    container.innerHTML = '<div class="empty"><div class="empty-icon">📘</div>No knowledge entries yet.</div>';
+    return;
+  }
+  container.innerHTML = KB_ENTRIES.map(e => `
+    <div class="card">
+      <div class="card-title"><div class="dot"></div>${escHtml(e.title)}</div>
+      <div style="font-size:12px;color:var(--text3);margin-bottom:10px;">${escHtml(e.machine || 'All models')} · references: ${escHtml(e.reference_count)}</div>
+      <div style="font-size:13px;line-height:1.7;color:var(--text2);">${escHtml(e.fix)}</div>
+    </div>
+  `).join('');
+}
+
+function renderMachineChart(items) {
+  const chart = document.getElementById('machineChart');
+  if (!items.length) {
+    chart.innerHTML = '<div class="empty" style="padding:20px 0;">No machine data</div>';
+    return;
+  }
+  const max = Math.max(...items.map(i => i.count || 0), 1);
+  chart.innerHTML = items.map(i => `
+    <div class="bar-col" style="height:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}px;">
+      <span class="bar-label">${escHtml(i.name)}</span>
+    </div>
+  `).join('');
+}
+
+function renderFailureChart(items) {
+  const chart = document.getElementById('failureChart');
+  if (!items.length) {
+    chart.innerHTML = '<div class="empty" style="padding:10px 0;">No failure data</div>';
+    return;
+  }
+  const max = Math.max(...items.map(i => i.count || 0), 1);
+  chart.innerHTML = items.map(i => `
+    <div style="display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;">
+      <div style="font-size:11px;color:var(--text2);">${escHtml(i.name)}</div>
+      <div style="height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;">
+        <div style="height:100%;width:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}%;background:var(--accent);"></div>
+      </div>
+      <div style="font-size:11px;color:var(--gold2);text-align:right;">${escHtml(i.count)}</div>
+    </div>
+  `).join('');
+}
+
+async function submitIntake() {
+  const machine = document.getElementById('intakeMachine').value;
+  const serial = document.getElementById('intakeSerial').value;
+  const desc = document.getElementById('intakeDesc').value;
   const stream = document.getElementById('diagStream');
+  
+  if (!desc) return alert("Please describe the issue.");
+  
   stream.classList.add('active');
-  setTimeout(() => {
+  document.getElementById('diagThinking').style.display = 'flex';
+  document.getElementById('diagOutput').innerHTML = '';
+
+  try {
+    const postRes = await fetch('http://localhost:8080/api/cases', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ machine, serial, description: desc })
+    }).then(r => r.json());
+
+    const caseId = postRes.case.id;
+    const diag = await fetch('http://localhost:8080/api/diagnose', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ case_id: caseId })
+    }).then(r => r.json());
+
     document.getElementById('diagThinking').style.display = 'none';
-    document.getElementById('diagOutput').innerHTML = 'Analysis complete. Issues detected in hydraulic seals.';
+    document.getElementById('diagOutput').innerHTML = `<strong>Diagnosis for Case ${escHtml(caseId)}:</strong> ${escHtml(diag.diagnosis?.summary || 'No summary returned')}`;
     document.getElementById('hypSection').style.display = 'block';
-  }, 1000);
+    renderHypotheses(diag.diagnosis?.hypotheses || []);
+    
+    // Update local lists
+    loadData();
+  } catch (err) {
+    document.getElementById('diagOutput').innerHTML = "Error: " + err.message;
+  }
+}
+
+function renderHypotheses(hypotheses) {
+  const list = document.getElementById('hypList');
+  list.innerHTML = hypotheses.map(h => {
+    const confidence = Number(h.confidence || 0);
+    const color = confidence >= 70 ? 'var(--accent)' : confidence >= 45 ? 'var(--gold2)' : 'var(--text3)';
+    const parts = Array.isArray(h.parts) ? h.parts : [];
+    return `
+      <div class="hyp-card">
+        <div class="hyp-header">
+          <span class="hyp-rank">RANK ${escHtml(h.rank)}</span>
+          <span class="hyp-title">${escHtml(h.title)}</span>
+        </div>
+        <div class="conf-bar"><div class="conf-fill" style="width:${confidence}%;background:${color};"></div></div>
+        <div class="hyp-action">${escHtml(h.action || '')}</div>
+        ${parts.length ? `<div class="hyp-parts">${parts.map(p => `<span class="part-tag">${escHtml(p)}</span>`).join('')}</div>` : ''}
+      </div>`;
+  }).join('');
 }
 
 window.addEventListener('load', () => {
-  renderDashboard();
-  renderTicketList('allTickets', CASES);
+  loadData();
   showView('dashboard');
 });
 </script>

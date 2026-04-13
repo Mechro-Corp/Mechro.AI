@@ -18,3 +18,5 @@ yarn-error.log*
 # Workspace
 .gemini
 .antigravity
+logs/
+mechro_agent

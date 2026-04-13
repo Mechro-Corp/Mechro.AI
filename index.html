@@ -1,530 +1,1171 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mechro AI — McElroy Diagnostic Agent</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #1C1008;
-    --bg2: #241509;
-    --bg3: #2E1A0A;
-    --surface: #321C0C;
-    --surface2: #3E2210;
-    --coral: #E05528;
-    --coral2: #F06535;
-    --coral-dim: rgba(224,85,40,0.15);
-    --cream: #F5EDD8;
-    --cream2: #E8D9C0;
-    --muted: #9A7E62;
-    --muted2: #7A6248;
-    --border: rgba(245,237,216,0.08);
-    --border2: rgba(245,237,216,0.14);
-    --green: #4A7C42;
-    --green-bg: rgba(74,124,66,0.15);
-    --amber: #B87B2A;
-    --amber-bg: rgba(184,123,42,0.15);
-    --red-bg: rgba(224,85,40,0.12);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; font-family: 'Barlow', sans-serif; background: var(--bg); color: var(--cream); overflow: hidden; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mechro AI — McElroy Diagnostic Agent</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #1C1008;
+      --bg2: #241509;
+      --bg3: #2E1A0A;
+      --surface: #321C0C;
+      --surface2: #3E2210;
+      --coral: #E05528;
+      --coral2: #F06535;
+      --coral-dim: rgba(224, 85, 40, 0.15);
+      --cream: #F5EDD8;
+      --cream2: #E8D9C0;
+      --muted: #9A7E62;
+      --muted2: #7A6248;
+      --border: rgba(245, 237, 216, 0.08);
+      --border2: rgba(245, 237, 216, 0.14);
+      --green: #4A7C42;
+      --green-bg: rgba(74, 124, 66, 0.15);
+      --amber: #B87B2A;
+      --amber-bg: rgba(184, 123, 42, 0.15);
+      --red-bg: rgba(224, 85, 40, 0.12);
+    }
 
-  /* LAYOUT */
-  .app { display: grid; grid-template-columns: 280px 1fr; grid-template-rows: 56px 1fr; height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* TOP BAR */
-  .topbar {
-    grid-column: 1 / -1;
-    display: flex; align-items: center; gap: 0;
-    background: var(--bg2);
-    border-bottom: 0.5px solid var(--border2);
-    padding: 0 24px;
-  }
-  .logo-mark {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 18px; font-weight: 700; letter-spacing: 0.12em;
-    color: var(--cream); text-transform: uppercase;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .logo-wave {
-    display: flex; align-items: center; gap: 2px;
-  }
-  .logo-wave span {
-    display: block; width: 3px; background: var(--coral);
-    border-radius: 1px;
-  }
-  .logo-wave span:nth-child(1) { height: 6px; }
-  .logo-wave span:nth-child(2) { height: 12px; }
-  .logo-wave span:nth-child(3) { height: 8px; }
-  .logo-wave span:nth-child(4) { height: 14px; }
-  .logo-wave span:nth-child(5) { height: 6px; }
-  .topbar-divider { width: 0.5px; height: 24px; background: var(--border2); margin: 0 20px; }
-  .topbar-sub {
-    font-size: 11px; font-weight: 400; color: var(--muted);
-    letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-  .status-pill {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 11px; color: var(--muted); letter-spacing: 0.06em;
-  }
-  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #4A7C42; animation: blink 2s infinite; }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
-  .client-tag {
-    font-size: 11px; font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--coral); padding: 3px 10px;
-    border: 0.5px solid rgba(224,85,40,0.4);
-    border-radius: 2px;
-  }
+    html,
+    body {
+      height: 100%;
+      font-family: 'Barlow', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      overflow: hidden;
+    }
 
-  /* SIDEBAR */
-  .sidebar {
-    background: var(--bg2);
-    border-right: 0.5px solid var(--border);
-    display: flex; flex-direction: column;
-    overflow: hidden;
-  }
-  .sidebar-section { padding: 20px 20px 12px; }
-  .sidebar-label {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--muted2);
-    margin-bottom: 12px;
-  }
-  .case-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: 3px;
-    padding: 12px 14px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .case-card:hover { border-color: var(--border2); background: var(--surface2); }
-  .case-card.active { border-color: var(--coral); background: var(--red-bg); }
-  .case-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
-    color: var(--cream2); margin-bottom: 4px;
-  }
-  .case-meta { font-size: 11px; color: var(--muted); }
-  .case-status {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
-    text-transform: uppercase; margin-top: 6px;
-    padding: 2px 7px; border-radius: 2px;
-  }
-  .case-status.open { background: var(--amber-bg); color: var(--amber); }
-  .case-status.resolved { background: var(--green-bg); color: var(--green); }
+    /* LAYOUT */
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 56px 1fr;
+      height: 100vh;
+    }
 
-  .sidebar-divider { height: 0.5px; background: var(--border); margin: 0 20px; }
+    /* TOP BAR */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--bg2);
+      border-bottom: 0.5px solid var(--border2);
+      padding: 0 24px;
+    }
 
-  .kb-stats { padding: 16px 20px; }
-  .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 0.5px solid var(--border); }
-  .stat-row:last-child { border-bottom: none; }
-  .stat-label { font-size: 11px; color: var(--muted); }
-  .stat-value { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 600; color: var(--cream); }
+    .logo-mark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--cream);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  /* MAIN CHAT */
-  .main { display: flex; flex-direction: column; overflow: hidden; }
-  .context-bar {
-    padding: 10px 24px;
-    background: var(--surface);
-    border-bottom: 0.5px solid var(--border);
-    display: flex; align-items: center; gap: 16px;
-    flex-shrink: 0;
-  }
-  .ctx-item { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-  .ctx-item strong { color: var(--cream2); font-weight: 500; }
-  .ctx-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border2); }
+    .logo-wave {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
 
-  .messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; scroll-behavior: smooth; }
-  .messages::-webkit-scrollbar { width: 3px; }
-  .messages::-webkit-scrollbar-track { background: transparent; }
-  .messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+    .logo-wave span {
+      display: block;
+      width: 3px;
+      background: var(--coral);
+      border-radius: 1px;
+    }
 
-  .msg { display: flex; gap: 12px; align-items: flex-start; animation: fadeUp 0.3s ease; }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-  .msg.user { flex-direction: row-reverse; }
+    .logo-wave span:nth-child(1) {
+      height: 6px;
+    }
 
-  .avatar {
-    width: 30px; height: 30px; border-radius: 2px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
-    flex-shrink: 0; margin-top: 2px;
-  }
-  .avatar.ai { background: var(--coral); color: #fff; }
-  .avatar.user { background: var(--surface2); color: var(--cream2); border: 0.5px solid var(--border2); }
+    .logo-wave span:nth-child(2) {
+      height: 12px;
+    }
 
-  .bubble {
-    max-width: 76%; padding: 12px 16px;
-    border-radius: 2px; font-size: 13.5px; line-height: 1.65;
-  }
-  .bubble.ai { background: var(--surface); border: 0.5px solid var(--border2); color: var(--cream2); border-top-left-radius: 0; }
-  .bubble.user { background: var(--coral-dim); border: 0.5px solid rgba(224,85,40,0.3); color: var(--cream); border-top-right-radius: 0; }
+    .logo-wave span:nth-child(3) {
+      height: 8px;
+    }
 
-  /* DIAGNOSTIC CARDS */
-  .diag-block { margin-top: 14px; }
-  .diag-label {
-    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .hyp-card {
-    background: var(--bg3); border: 0.5px solid var(--border);
-    border-radius: 2px; padding: 10px 14px; margin-bottom: 6px;
-    border-left: 2px solid transparent;
-  }
-  .hyp-card.rank1 { border-left-color: var(--coral); }
-  .hyp-card.rank2 { border-left-color: var(--amber); }
-  .hyp-card.rank3 { border-left-color: var(--muted2); }
-  .hyp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-  .hyp-title { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 600; color: var(--cream); letter-spacing: 0.03em; }
-  .hyp-conf { font-size: 11px; font-weight: 600; }
-  .hyp-conf.h { color: var(--coral2); }
-  .hyp-conf.m { color: var(--amber); }
-  .hyp-conf.l { color: var(--muted); }
-  .bar-track { height: 3px; background: var(--border2); border-radius: 1px; margin-bottom: 6px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 1px; transition: width 0.8s ease; }
-  .hyp-action { font-size: 12px; color: var(--muted); line-height: 1.55; }
+    .logo-wave span:nth-child(4) {
+      height: 14px;
+    }
 
-  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-  .sig-item { background: var(--bg3); border: 0.5px solid var(--border); border-radius: 2px; padding: 8px 10px; }
-  .sig-key { font-size: 10px; color: var(--muted2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
-  .sig-val { font-size: 12px; font-weight: 500; color: var(--cream2); }
+    .logo-wave span:nth-child(5) {
+      height: 6px;
+    }
 
-  .action-row { display: flex; gap: 8px; margin-top: 12px; }
-  .act-btn {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 7px 14px; border-radius: 2px; cursor: pointer; transition: all 0.15s;
-  }
-  .act-btn.primary { background: var(--coral); color: #fff; border: none; }
-  .act-btn.primary:hover { background: var(--coral2); }
-  .act-btn.ghost { background: transparent; color: var(--muted); border: 0.5px solid var(--border2); }
-  .act-btn.ghost:hover { border-color: var(--cream2); color: var(--cream2); }
+    .topbar-divider {
+      width: 0.5px;
+      height: 24px;
+      background: var(--border2);
+      margin: 0 20px;
+    }
 
-  /* QUICK PROMPTS */
-  .quick-bar { padding: 12px 24px; border-top: 0.5px solid var(--border); flex-shrink: 0; }
-  .quick-label { font-size: 10px; color: var(--muted2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
-  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip {
-    font-size: 11.5px; padding: 5px 12px;
-    border: 0.5px solid var(--border2); border-radius: 2px;
-    background: transparent; color: var(--muted);
-    cursor: pointer; transition: all 0.15s;
-    font-family: 'Barlow', sans-serif;
-  }
-  .chip:hover { border-color: var(--coral); color: var(--cream2); background: var(--red-bg); }
+    .topbar-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-  /* INPUT */
-  .input-zone { padding: 12px 24px 16px; flex-shrink: 0; }
-  .input-wrap { display: flex; gap: 8px; align-items: center; background: var(--surface); border: 0.5px solid var(--border2); border-radius: 3px; padding: 4px 6px 4px 16px; transition: border-color 0.15s; }
-  .input-wrap:focus-within { border-color: var(--coral); }
-  .input-wrap input {
-    flex: 1; background: transparent; border: none; outline: none;
-    font-family: 'Barlow', sans-serif; font-size: 13.5px;
-    color: var(--cream); caret-color: var(--coral);
-  }
-  .input-wrap input::placeholder { color: var(--muted2); }
-  .send-btn {
-    background: var(--coral); border: none; border-radius: 2px;
-    padding: 7px 16px; cursor: pointer;
-    font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
-    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
-    transition: background 0.15s;
-  }
-  .send-btn:hover { background: var(--coral2); }
+    .topbar-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
 
-  /* TYPING */
-  .typing-dots { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
-  .td { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); animation: tdp 1.2s infinite; }
-  .td:nth-child(2){animation-delay:.2s} .td:nth-child(3){animation-delay:.4s}
-  @keyframes tdp { 0%,60%,100%{opacity:0.25;transform:scale(0.8)} 30%{opacity:1;transform:scale(1)} }
-</style>
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4A7C42;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.4
+      }
+    }
+
+    .client-tag {
+      font-size: 11px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      padding: 3px 10px;
+      border: 0.5px solid rgba(224, 85, 40, 0.4);
+      border-radius: 2px;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--bg2);
+      border-right: 0.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-section {
+      padding: 20px 20px 12px;
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 12px;
+    }
+
+    .case-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 3px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .case-card:hover {
+      border-color: var(--border2);
+      background: var(--surface2);
+    }
+
+    .case-card.active {
+      border-color: var(--coral);
+      background: var(--red-bg);
+    }
+
+    .case-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--cream2);
+      margin-bottom: 4px;
+    }
+
+    .case-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .case-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .case-status.open {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .case-status.resolved {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .sidebar-divider {
+      height: 0.5px;
+      background: var(--border);
+      margin: 0 20px;
+    }
+
+    .kb-stats {
+      padding: 16px 20px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--cream);
+    }
+
+    /* MAIN CHAT */
+    .main {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .context-bar {
+      padding: 10px 24px;
+      background: var(--surface);
+      border-bottom: 0.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .ctx-item {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctx-item strong {
+      color: var(--cream2);
+      font-weight: 500;
+    }
+
+    .ctx-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border2);
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .messages::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .messages::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px;
+    }
+
+    .msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .msg.user {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .avatar.ai {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .avatar.user {
+      background: var(--surface2);
+      color: var(--cream2);
+      border: 0.5px solid var(--border2);
+    }
+
+    .bubble {
+      max-width: 76%;
+      padding: 12px 16px;
+      border-radius: 2px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .bubble.ai {
+      background: var(--surface);
+      border: 0.5px solid var(--border2);
+      color: var(--cream2);
+      border-top-left-radius: 0;
+    }
+
+    .bubble.user {
+      background: var(--coral-dim);
+      border: 0.5px solid rgba(224, 85, 40, 0.3);
+      color: var(--cream);
+      border-top-right-radius: 0;
+    }
+
+    /* DIAGNOSTIC CARDS */
+    .diag-block {
+      margin-top: 14px;
+    }
+
+    .diag-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .hyp-card {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      padding: 10px 14px;
+      margin-bottom: 6px;
+      border-left: 2px solid transparent;
+    }
+
+    .hyp-card.rank1 {
+      border-left-color: var(--coral);
+    }
+
+    .hyp-card.rank2 {
+      border-left-color: var(--amber);
+    }
+
+    .hyp-card.rank3 {
+      border-left-color: var(--muted2);
+    }
+
+    .hyp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .hyp-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+    }
+
+    .hyp-conf {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hyp-conf.h {
+      color: var(--coral2);
+    }
+
+    .hyp-conf.m {
+      color: var(--amber);
+    }
+
+    .hyp-conf.l {
+      color: var(--muted);
+    }
+
+    .bar-track {
+      height: 3px;
+      background: var(--border2);
+      border-radius: 1px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 1px;
+      transition: width 0.8s ease;
+    }
+
+    .hyp-action {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .sig-item {
+      background: var(--bg3);
+      border: 0.5px solid var(--border);
+      border-radius: 2px;
+      padding: 8px 10px;
+    }
+
+    .sig-key {
+      font-size: 10px;
+      color: var(--muted2);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .sig-val {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cream2);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .act-btn {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .act-btn.primary {
+      background: var(--coral);
+      color: #fff;
+      border: none;
+    }
+
+    .act-btn.primary:hover {
+      background: var(--coral2);
+    }
+
+    .act-btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 0.5px solid var(--border2);
+    }
+
+    .act-btn.ghost:hover {
+      border-color: var(--cream2);
+      color: var(--cream2);
+    }
+
+    /* QUICK PROMPTS */
+    .quick-bar {
+      padding: 12px 24px;
+      border-top: 0.5px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .quick-label {
+      font-size: 10px;
+      color: var(--muted2);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border: 0.5px solid var(--border2);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .chip:hover {
+      border-color: var(--coral);
+      color: var(--cream2);
+      background: var(--red-bg);
+    }
+
+    /* INPUT */
+    .input-zone {
+      padding: 12px 24px 16px;
+      flex-shrink: 0;
+    }
+
+    .input-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      border: 0.5px solid var(--border2);
+      border-radius: 3px;
+      padding: 4px 6px 4px 16px;
+      transition: border-color 0.15s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--coral);
+    }
+
+    .input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'Barlow', sans-serif;
+      font-size: 13.5px;
+      color: var(--cream);
+      caret-color: var(--coral);
+    }
+
+    .input-wrap input::placeholder {
+      color: var(--muted2);
+    }
+
+    .send-btn {
+      background: var(--coral);
+      border: none;
+      border-radius: 2px;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: background 0.15s;
+    }
+
+    .send-btn:hover {
+      background: var(--coral2);
+    }
+
+    /* TYPING */
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .td {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: tdp 1.2s infinite;
+    }
+
+    .td:nth-child(2) {
+      animation-delay: .2s
+    }
+
+    .td:nth-child(3) {
+      animation-delay: .4s
+    }
+
+    @keyframes tdp {
+
+      0%,
+      60%,
+      100% {
+        opacity: 0.25;
+        transform: scale(0.8)
+      }
+
+      30% {
+        opacity: 1;
+        transform: scale(1)
+      }
+    }
+    /* NEURAL MESH MONITOR */
+    .neural-panel {
+      padding: 16px 20px;
+    }
+
+    .neural-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .neural-item {
+      margin-bottom: 10px;
+    }
+
+    .neural-label {
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .neural-bar-wrap {
+      height: 4px;
+      background: var(--surface2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .neural-bar-fill {
+      height: 100%;
+      background: var(--coral);
+      width: 0%;
+      transition: width 1s ease;
+    }
+
+    .neural-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      color: var(--cream2);
+    }
+
+    /* ENGINE SELECTOR */
+    .engine-selector {
+      display: flex;
+      gap: 4px;
+      margin-right: 8px;
+      background: var(--bg2);
+      padding: 2px;
+      border-radius: 3px;
+      border: 0.5px solid var(--border);
+    }
+
+    .engine-opt {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 2px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .engine-opt.active {
+      background: var(--surface2);
+      color: var(--coral2);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .timing-badge {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-bg);
+      padding: 1px 6px;
+      border-radius: 8px;
+      margin-left: 8px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
+  <div class="app">
 
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div class="logo-mark">
-      <div class="logo-wave">
-        <span></span><span></span><span></span><span></span><span></span>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="logo-mark">
+        <div class="logo-wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        Mechro
       </div>
-      Mechro
-    </div>
-    <div class="topbar-divider"></div>
-    <span class="topbar-sub">AI Diagnostic Agent</span>
-    <div class="topbar-right">
-      <div class="status-pill"><div class="status-dot"></div>Agent online</div>
-      <div class="client-tag">McElroy Manufacturing</div>
-      <a href="ops.html" class="act-btn ghost" style="margin-left: 10px; text-decoration: none;">View Ops Platform</a>
-    </div>
-  </header>
+      <div class="topbar-divider"></div>
+      <span class="topbar-sub">AI Diagnostic Agent</span>
+      <div class="topbar-right">
+        <div class="status-pill">
+          <div class="status-dot"></div>Agent online
+        </div>
+        <div class="client-tag">McElroy Manufacturing</div>
+        <a href="ops.html" class="act-btn ghost" style="margin-left: 10px; text-decoration: none;">View Ops Platform</a>
+      </div>
+    </header>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="sidebar-section">
-      <div class="sidebar-label">Active cases</div>
-      <div class="case-card active" id="case-1">
-        <div class="case-title">TracStar 500 — Pressure Loss</div>
-        <div class="case-meta">Reported by: Field Tech #14</div>
-        <div class="case-status open">● Open</div>
-      </div>
-      <div class="case-card" id="case-2">
-        <div class="case-title">Asymmetric bead — 12" HDPE</div>
-        <div class="case-meta">Reported by: Field Tech #07</div>
-        <div class="case-status open">● Open</div>
-      </div>
-      <div class="case-card" id="case-3" style="opacity:0.6;">
-        <div class="case-title">Heater plate — temp variance</div>
-        <div class="case-meta">Reported by: Field Tech #22</div>
-        <div class="case-status resolved">✓ Resolved</div>
-      </div>
-    </div>
-    <div class="sidebar-divider"></div>
-    <div class="kb-stats">
-      <div class="sidebar-label">Knowledge base</div>
-      <div class="stat-row">
-        <span class="stat-label">Failure patterns</span>
-        <span class="stat-value">347</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-label">Confirmed fixes</span>
-        <span class="stat-value">289</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-label">Avg. diagnosis time</span>
-        <span class="stat-value">4.2 min</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-label">Machine models</span>
-        <span class="stat-value">18</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-label">Tribal capture sessions</span>
-        <span class="stat-value">62</span>
-      </div>
-    </div>
-    <div class="sidebar-divider"></div>
-    <div style="padding:14px 20px;">
-      <div class="sidebar-label" style="margin-bottom:8px;">Senior tech on call</div>
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div style="width:32px;height:32px;border-radius:2px;background:var(--surface2);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--muted);">RL</div>
-        <div>
-          <div style="font-size:12px;font-weight:500;color:var(--cream2);">Randy Lewis</div>
-          <div style="font-size:11px;color:var(--green);">● Available — 23yr McElroy</div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Active cases</div>
+        <div class="case-card active" id="case-1">
+          <div class="case-title">TracStar 500 — Pressure Loss</div>
+          <div class="case-meta">Reported by: Field Tech #14</div>
+          <div class="case-status open">● Open</div>
+        </div>
+        <div class="case-card" id="case-2">
+          <div class="case-title">Asymmetric bead — 12" HDPE</div>
+          <div class="case-meta">Reported by: Field Tech #07</div>
+          <div class="case-status open">● Open</div>
+        </div>
+        <div class="case-card" id="case-3" style="opacity:0.6;">
+          <div class="case-title">Heater plate — temp variance</div>
+          <div class="case-meta">Reported by: Field Tech #22</div>
+          <div class="case-status resolved">✓ Resolved</div>
         </div>
       </div>
-    </div>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-    <div class="context-bar">
-      <div class="ctx-item"><strong>Session:</strong> MCE-2026-0406-001</div>
-      <div class="ctx-dot"></div>
-      <div class="ctx-item"><strong>Machine:</strong> TracStar 500</div>
-      <div class="ctx-dot"></div>
-      <div class="ctx-item"><strong>Site:</strong> Tulsa, OK — Job #TUL-447</div>
-      <div class="ctx-dot"></div>
-      <div class="ctx-item"><strong>Operator cert:</strong> McElroy University — Level 2</div>
-    </div>
-
-    <div class="messages" id="messages"></div>
-
-    <div class="quick-bar" id="quick-bar">
-      <div class="quick-label">Common McElroy field issues</div>
-      <div class="quick-chips" id="chips"></div>
-    </div>
-
-    <div class="input-zone">
-      <div class="input-wrap">
-        <input id="userInput" placeholder="Describe the issue — machine, symptom, and when in the cycle it occurs..." />
-        <button class="send-btn" onclick="sendMsg()">Send →</button>
+      <div class="sidebar-divider"></div>
+      <div class="kb-stats">
+        <div class="sidebar-label">Knowledge base</div>
+        <div class="stat-row">
+          <span class="stat-label">Failure patterns</span>
+          <span class="stat-value">347</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Confirmed fixes</span>
+          <span class="stat-value">289</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Avg. diagnosis time</span>
+          <span class="stat-value">4.2 min</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Machine models</span>
+          <span class="stat-value">18</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Tribal capture sessions</span>
+          <span class="stat-value">62</span>
+        </div>
       </div>
-    </div>
-  </main>
-</div>
-
-<script>
-const SCENARIOS = [
-  { label: "TracStar won't hold pressure", text: "My TracStar 500 is not holding fusion pressure during the cooling phase — pressure keeps dropping and joints are failing inspection." },
-  { label: "Uneven bead on 12\" HDPE", text: "We're getting an asymmetric bead on our 12-inch HDPE runs. One side looks good, the other side is thin and irregular." },
-  { label: "Facer leaving rough surface", text: "The facer blades are leaving a rough surface on the pipe ends even after we just replaced them. Fusion joint looks grainy." },
-  { label: "Heater plate temp inconsistent", text: "Heater plate reads correct temp on the gauge but fusions keep failing. The melt pattern looks different on each side of the joint." },
-];
-
-const KB = {
-  pressure: {
-    summary: "Pressure loss during the cooling hold is one of the most common TracStar field failures. Based on 289 confirmed McElroy service records, this pattern maps to three ranked hypotheses.",
-    hypotheses: [
-      { rank:1, title:"Hydraulic cylinder seal wear", conf:82, level:"h", color:"#E05528", action:"Check the drag pressure baseline first — if drag reads normal but hold pressure drops, the cylinder seals are the primary suspect. Rebuild kit: part #HYD-4401." },
-      { rank:2, title:"Hydraulic fluid contamination", conf:61, level:"m", color:"#B87B2A", action:"Pull a fluid sample. Milky or discolored fluid indicates water intrusion — common after rain exposure on jobsites. Full flush required before rebuild." },
-      { rank:3, title:"Pressure relief valve drift", conf:44, level:"l", color:"#7A6248", action:"Set machine to hold pressure with no pipe loaded. If pressure still bleeds down, the relief valve is leaking internally. Replace before next fusion cycle." },
-    ],
-    signals:[
-      {k:"Machine",v:"TracStar 500"},{k:"Phase",v:"Cooling / hold"},{k:"Failure mode",v:"Pressure drop"},{k:"Root cause (likely)",v:"Hydraulic seals"},{k:"Downtime risk",v:"High"},{k:"Joints affected",v:"Re-work required"},
-    ]
-  },
-  bead: {
-    summary: "Asymmetric bead on large-diameter HDPE is a classic alignment and clamping issue. The Centerline Guidance system is McElroy's primary defense — when the bead goes asymmetric, the guidance is the first place to look.",
-    hypotheses: [
-      { rank:1, title:"Pipe clamp misalignment", conf:79, level:"h", color:"#E05528", action:"Check Centerline Guidance alignment on both clamps. Even 1–2mm offset on 12-inch pipe produces visible bead asymmetry. Re-zero before next run." },
-      { rank:2, title:"Unequal pipe support", conf:67, level:"m", color:"#B87B2A", action:"Verify rollers and pipe stands are at equal height on both ends. Sagging pipe on one side puts uneven load through the fusion zone." },
-      { rank:3, title:"Heater plate flatness", conf:38, level:"l", color:"#7A6248", action:"Use a straightedge across the heater surface. Warped plates heat unevenly. Replace if deviation exceeds 0.010 inch." },
-    ],
-    signals:[
-      {k:"Machine",v:"TracStar (large dia.)"},{k:"Pipe size",v:"12-inch HDPE"},{k:"Failure mode",v:"Asymmetric bead"},{k:"Root cause (likely)",v:"Clamp misalignment"},{k:"Downtime risk",v:"Medium"},{k:"Re-align required",v:"Yes"},
-    ]
-  },
-  facer: {
-    summary: "Rough facing immediately after blade replacement is a tell-tale signal — the issue is almost always upstream of the blade itself. New blades installed incorrectly are worse than worn blades.",
-    hypotheses: [
-      { rank:1, title:"Incorrect blade installation angle", conf:76, level:"h", color:"#E05528", action:"New blades at wrong rake angle produce worse finish than worn ones. Verify angle against McElroy spec sheet for your facer model — most common post-replacement error." },
-      { rank:2, title:"Pipe end contamination", conf:64, level:"m", color:"#B87B2A", action:"Grease, cutting oil, or soil glazes the cutting surface immediately. Wipe pipe ends with isopropyl before facing on contaminated jobsites." },
-      { rank:3, title:"Feed rate too fast", conf:51, level:"l", color:"#7A6248", action:"Manual pressure on the facer exceeds recommended feed rate, causing chatter marks. Let the machine self-feed after the cut starts." },
-    ],
-    signals:[
-      {k:"Component",v:"Facer assembly"},{k:"Symptom",v:"Rough cut surface"},{k:"Trigger",v:"Post blade replacement"},{k:"Root cause (likely)",v:"Install angle"},{k:"Downtime risk",v:"Low"},{k:"Blade re-install",v:"Required"},
-    ]
-  },
-  heater: {
-    summary: "When the gauge reads correct but the melt pattern is inconsistent, the gauge is not the source of truth — the pipe surface is. This is a high-priority diagnostic: bad melt = bad joint = buried failure.",
-    hypotheses: [
-      { rank:1, title:"Thermocouple position drift", conf:84, level:"h", color:"#E05528", action:"The thermocouple measures one point. If the probe has shifted, the plate may be hot at the gauge and cold at the fusion face. Re-seat and recalibrate." },
-      { rank:2, title:"Surface oxide buildup", conf:71, level:"m", color:"#B87B2A", action:"Oxidized heater surface creates hot spots and cold zones. Clean with Scotch-Brite and re-season per McElroy University protocol." },
-      { rank:3, title:"Partial internal element failure", conf:45, level:"l", color:"#7A6248", action:"Partial element failure shows correct average temp but uneven distribution. Thermal scan across plate face — replace if zone variance exceeds 10°F." },
-    ],
-    signals:[
-      {k:"Component",v:"Heater plate"},{k:"Symptom",v:"Inconsistent melt"},{k:"Gauge status",v:"Reading correct"},{k:"Root cause (likely)",v:"Thermocouple drift"},{k:"Downtime risk",v:"High"},{k:"Joint integrity",v:"At risk"},
-    ]
-  }
-};
-
-function detectIntent(t) {
-  t = t.toLowerCase();
-  if (t.includes('pressure')||t.includes('hold')||t.includes('cooling')) return 'pressure';
-  if (t.includes('bead')||t.includes('asymm')||t.includes('uneven')||t.includes('thin')) return 'bead';
-  if (t.includes('facer')||t.includes('rough')||t.includes('blade')||t.includes('cut')) return 'facer';
-  if (t.includes('heater')||t.includes('temp')||t.includes('melt')||t.includes('plate')) return 'heater';
-  return null;
-}
-
-function buildDiagHTML(data) {
-  let h = `<div style="font-size:13px;line-height:1.65;margin-bottom:14px;color:var(--cream2);">${data.summary}</div>`;
-  h += `<div class="diag-block"><div class="diag-label">Ranked failure hypotheses</div>`;
-  data.hypotheses.forEach((hyp,i) => {
-    h += `<div class="hyp-card rank${hyp.rank}">
-      <div class="hyp-header">
-        <span class="hyp-title">#${hyp.rank} — ${hyp.title}</span>
-        <span class="hyp-conf ${hyp.level}">${hyp.conf}% confidence</span>
+      <div class="sidebar-divider"></div>
+      <div style="padding:14px 20px;">
+        <div class="sidebar-label" style="margin-bottom:8px;">Senior tech on call</div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div
+            style="width:32px;height:32px;border-radius:2px;background:var(--surface2);border:0.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--muted);">
+            RL</div>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--cream2);">Randy Lewis</div>
+            <div style="font-size:11px;color:var(--green);">● Available — 23yr McElroy</div>
+          </div>
+        </div>
       </div>
-      <div class="bar-track"><div class="bar-fill" style="width:${hyp.conf}%;background:${hyp.color};"></div></div>
-      <div class="hyp-action">${hyp.action}</div>
-    </div>`;
-  });
-  h += `</div><div class="diag-block" style="margin-top:14px;"><div class="diag-label">Case profile — extracted signals</div><div class="signal-grid">`;
-  data.signals.forEach(s => {
-    h += `<div class="sig-item"><div class="sig-key">${s.k}</div><div class="sig-val">${s.v}</div></div>`;
-  });
-  h += `</div></div>`;
-  h += `<div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5;">Every confirmed resolution is logged to the McElroy knowledge base — sharpening future diagnostic accuracy.</div>`;
-  h += `<div class="action-row">
+      <div class="sidebar-divider"></div>
+      <div class="neural-panel">
+        <div class="neural-header">
+          <div class="sidebar-label" style="margin-bottom:0;">Neural Mesh Metrics</div>
+          <div class="status-dot"></div>
+        </div>
+        <div class="neural-item">
+          <div class="neural-label"><span>Edge (C++ Agent)</span><span class="neural-val" id="val-edge">0ms</span></div>
+          <div class="neural-bar-wrap"><div class="neural-bar-fill" id="bar-edge" style="width: 15%; background: var(--green);"></div></div>
+        </div>
+        <div class="neural-item">
+          <div class="neural-label"><span>Local (Ollama)</span><span class="neural-val" id="val-ollama">0ms</span></div>
+          <div class="neural-bar-wrap"><div class="neural-bar-fill" id="bar-ollama" style="width: 40%; background: var(--amber);"></div></div>
+        </div>
+        <div class="neural-item">
+          <div class="neural-label"><span>Cloud (Anthropic)</span><span class="neural-val" id="val-anthropic">0ms</span></div>
+          <div class="neural-bar-wrap"><div class="neural-bar-fill" id="bar-anthropic" style="width: 75%; background: var(--coral);"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="context-bar">
+        <div class="ctx-item"><strong>Session:</strong> MCE-2026-0406-001</div>
+        <div class="ctx-dot"></div>
+        <div class="ctx-item"><strong>Machine:</strong> TracStar 500</div>
+        <div class="ctx-dot"></div>
+        <div class="ctx-item"><strong>Site:</strong> Tulsa, OK — Job #TUL-447</div>
+        <div class="ctx-dot"></div>
+        <div class="ctx-item"><strong>Operator cert:</strong> McElroy University — Level 2</div>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+      <div class="quick-bar" id="quick-bar">
+        <div class="quick-label">Common McElroy field issues</div>
+        <div class="quick-chips" id="chips"></div>
+      </div>
+
+      <div class="input-zone">
+        <div class="input-wrap">
+          <div class="engine-selector" id="engineSelector">
+            <div class="engine-opt active" data-engine="local-agent">Edge</div>
+            <div class="engine-opt" data-engine="ollama">Local</div>
+            <div class="engine-opt" data-engine="anthropic">Cloud</div>
+          </div>
+          <div class="topbar-divider" style="height: 16px; margin: 0 8px;"></div>
+          <input id="userInput"
+            placeholder="Describe the issue — machine, symptom, and when in the cycle it occurs..." />
+          <button class="send-btn" onclick="sendMsg()">Send →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = [
+      { label: "TracStar won't hold pressure", text: "My TracStar 500 is not holding fusion pressure during the cooling phase — pressure keeps dropping and joints are failing inspection." },
+      { label: "Uneven bead on 12\" HDPE", text: "We're getting an asymmetric bead on our 12-inch HDPE runs. One side looks good, the other side is thin and irregular." },
+      { label: "Facer leaving rough surface", text: "The facer blades are leaving a rough surface on the pipe ends even after we just replaced them. Fusion joint looks grainy." },
+      { label: "Heater plate temp inconsistent", text: "Heater plate reads correct temp on the gauge but fusions keep failing. The melt pattern looks different on each side of the joint." },
+    ];
+
+    const KB = {
+      pressure: {
+        summary: "Pressure loss during the cooling hold is one of the most common TracStar field failures. Based on 289 confirmed McElroy service records, this pattern maps to three ranked hypotheses.",
+        hypotheses: [
+          { rank: 1, title: "Hydraulic cylinder seal wear", conf: 82, level: "h", color: "#E05528", action: "Check the drag pressure baseline first — if drag reads normal but hold pressure drops, the cylinder seals are the primary suspect. Rebuild kit: part #HYD-4401." },
+          { rank: 2, title: "Hydraulic fluid contamination", conf: 61, level: "m", color: "#B87B2A", action: "Pull a fluid sample. Milky or discolored fluid indicates water intrusion — common after rain exposure on jobsites. Full flush required before rebuild." },
+          { rank: 3, title: "Pressure relief valve drift", conf: 44, level: "l", color: "#7A6248", action: "Set machine to hold pressure with no pipe loaded. If pressure still bleeds down, the relief valve is leaking internally. Replace before next fusion cycle." },
+        ],
+        signals: [
+          { k: "Machine", v: "TracStar 500" }, { k: "Phase", v: "Cooling / hold" }, { k: "Failure mode", v: "Pressure drop" }, { k: "Root cause (likely)", v: "Hydraulic seals" }, { k: "Downtime risk", v: "High" }, { k: "Joints affected", v: "Re-work required" },
+        ]
+      },
+      bead: {
+        summary: "Asymmetric bead on large-diameter HDPE is a classic alignment and clamping issue. The Centerline Guidance system is McElroy's primary defense — when the bead goes asymmetric, the guidance is the first place to look.",
+        hypotheses: [
+          { rank: 1, title: "Pipe clamp misalignment", conf: 79, level: "h", color: "#E05528", action: "Check Centerline Guidance alignment on both clamps. Even 1–2mm offset on 12-inch pipe produces visible bead asymmetry. Re-zero before next run." },
+          { rank: 2, title: "Unequal pipe support", conf: 67, level: "m", color: "#B87B2A", action: "Verify rollers and pipe stands are at equal height on both ends. Sagging pipe on one side puts uneven load through the fusion zone." },
+          { rank: 3, title: "Heater plate flatness", conf: 38, level: "l", color: "#7A6248", action: "Use a straightedge across the heater surface. Warped plates heat unevenly. Replace if deviation exceeds 0.010 inch." },
+        ],
+        signals: [
+          { k: "Machine", v: "TracStar (large dia.)" }, { k: "Pipe size", v: "12-inch HDPE" }, { k: "Failure mode", v: "Asymmetric bead" }, { k: "Root cause (likely)", v: "Clamp misalignment" }, { k: "Downtime risk", v: "Medium" }, { k: "Re-align required", v: "Yes" },
+        ]
+      },
+      facer: {
+        summary: "Rough facing immediately after blade replacement is a tell-tale signal — the issue is almost always upstream of the blade itself. New blades installed incorrectly are worse than worn blades.",
+        hypotheses: [
+          { rank: 1, title: "Incorrect blade installation angle", conf: 76, level: "h", color: "#E05528", action: "New blades at wrong rake angle produce worse finish than worn ones. Verify angle against McElroy spec sheet for your facer model — most common post-replacement error." },
+          { rank: 2, title: "Pipe end contamination", conf: 64, level: "m", color: "#B87B2A", action: "Grease, cutting oil, or soil glazes the cutting surface immediately. Wipe pipe ends with isopropyl before facing on contaminated jobsites." },
+          { rank: 3, title: "Feed rate too fast", conf: 51, level: "l", color: "#7A6248", action: "Manual pressure on the facer exceeds recommended feed rate, causing chatter marks. Let the machine self-feed after the cut starts." },
+        ],
+        signals: [
+          { k: "Component", v: "Facer assembly" }, { k: "Symptom", v: "Rough cut surface" }, { k: "Trigger", v: "Post blade replacement" }, { k: "Root cause (likely)", v: "Install angle" }, { k: "Downtime risk", v: "Low" }, { k: "Blade re-install", v: "Required" },
+        ]
+      },
+      heater: {
+        summary: "When the gauge reads correct but the melt pattern is inconsistent, the gauge is not the source of truth — the pipe surface is. This is a high-priority diagnostic: bad melt = bad joint = buried failure.",
+        hypotheses: [
+          { rank: 1, title: "Thermocouple position drift", conf: 84, level: "h", color: "#E05528", action: "The thermocouple measures one point. If the probe has shifted, the plate may be hot at the gauge and cold at the fusion face. Re-seat and recalibrate." },
+          { rank: 2, title: "Surface oxide buildup", conf: 71, level: "m", color: "#B87B2A", action: "Oxidized heater surface creates hot spots and cold zones. Clean with Scotch-Brite and re-season per McElroy University protocol." },
+          { rank: 3, title: "Partial internal element failure", conf: 45, level: "l", color: "#7A6248", action: "Partial element failure shows correct average temp but uneven distribution. Thermal scan across plate face — replace if zone variance exceeds 10°F." },
+        ],
+        signals: [
+          { k: "Component", v: "Heater plate" }, { k: "Symptom", v: "Inconsistent melt" }, { k: "Gauge status", v: "Reading correct" }, { k: "Root cause (likely)", v: "Thermocouple drift" }, { k: "Downtime risk", v: "High" }, { k: "Joint integrity", v: "At risk" },
+        ]
+      }
+    };
+
+    function detectIntent(t) {
+      t = t.toLowerCase();
+      if (t.includes('pressure') || t.includes('hold') || t.includes('cooling')) return 'pressure';
+      if (t.includes('bead') || t.includes('asymm') || t.includes('uneven') || t.includes('thin')) return 'bead';
+      if (t.includes('facer') || t.includes('rough') || t.includes('blade') || t.includes('cut')) return 'facer';
+      if (t.includes('heater') || t.includes('temp') || t.includes('melt') || t.includes('plate')) return 'heater';
+      return null;
+    }
+
+    function buildDiagHTML(data, timing) {
+      const engineLabel = data.engine === 'ollama' ? 'Ollama Llama3.2:1b' : (data.engine === 'anthropic' ? 'Anthropic Claude 3' : 'Mechro Edge Agent (C++)');
+      let h = `<div style="display:flex; align-items:center; margin-bottom:14px;">
+                <div style="font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase;">Source: ${engineLabel}</div>
+                <div class="timing-badge">${timing || 0}ms</div>
+               </div>`;
+      h += `<div style="font-size:13px;line-height:1.65;margin-bottom:14px;color:var(--cream2);">${data.summary || data}</div>`;
+      
+      if (data.hypotheses) {
+        h += `<div class="diag-block"><div class="diag-label">Ranked failure hypotheses</div>`;
+        const hypotheses = Array.isArray(data.hypotheses) ? data.hypotheses : [];
+        hypotheses.forEach((hyp, i) => {
+          const confidence = Number(hyp.confidence ?? hyp.conf ?? 0);
+          const level = confidence >= 70 ? 'h' : confidence >= 45 ? 'm' : 'l';
+          const color = level === 'h' ? '#E05528' : level === 'm' ? '#B87B2A' : '#7A6248';
+          h += `<div class="hyp-card rank${hyp.rank || (i+1)}">
+        <div class="hyp-header">
+          <span class="hyp-title">#${hyp.rank || (i+1)} — ${hyp.title}</span>
+          <span class="hyp-conf ${level}">${confidence}% confidence</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${confidence}%;background:${color};"></div></div>
+        <div class="hyp-action">${hyp.action}</div>
+      </div>`;
+        });
+        h += `</div>`;
+      }
+
+      if (data.signals) {
+        h += `<div class="diag-block" style="margin-top:14px;"><div class="diag-label">Case profile — extracted signals</div><div class="signal-grid">`;
+        const signals = Array.isArray(data.signals)
+          ? data.signals
+          : Object.entries(data.signals || {}).map(([k, v]) => ({ k, v }));
+        signals.forEach(s => {
+          h += `<div class="sig-item"><div class="sig-key">${s.k}</div><div class="sig-val">${s.v}</div></div>`;
+        });
+        h += `</div></div>`;
+      }
+
+      h += `<div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5;">Diagnostic telemetry captured and logged to the network mesh.</div>`;
+      h += `<div class="action-row">
     <button class="act-btn primary" onclick="logFix('confirmed')">Confirm fix →</button>
     <button class="act-btn ghost" onclick="logFix('escalate')">Escalate to Randy</button>
     <button class="act-btn ghost" onclick="logFix('unresolved')">Still unresolved</button>
   </div>`;
-  return h;
-}
-
-function addMsg(role, content, isHTML) {
-  const msgs = document.getElementById('messages');
-  const wrap = document.createElement('div');
-  wrap.className = 'msg ' + role;
-  const av = document.createElement('div');
-  av.className = 'avatar ' + role;
-  av.textContent = role === 'ai' ? 'M' : 'T';
-  const bub = document.createElement('div');
-  bub.className = 'bubble ' + role;
-  if (isHTML) bub.innerHTML = content;
-  else bub.textContent = content;
-  wrap.appendChild(av);
-  wrap.appendChild(bub);
-  msgs.appendChild(wrap);
-  msgs.scrollTop = msgs.scrollHeight;
-}
-
-function showTyping() {
-  const msgs = document.getElementById('messages');
-  const wrap = document.createElement('div');
-  wrap.className = 'msg ai'; wrap.id = 'typ';
-  const av = document.createElement('div'); av.className = 'avatar ai'; av.textContent = 'M';
-  const bub = document.createElement('div'); bub.className = 'bubble ai';
-  bub.innerHTML = '<div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
-  wrap.appendChild(av); wrap.appendChild(bub);
-  msgs.appendChild(wrap);
-  msgs.scrollTop = msgs.scrollHeight;
-}
-function removeTyping() { const t=document.getElementById('typ'); if(t) t.remove(); }
-
-function sendMsg() {
-  const input = document.getElementById('userInput');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  document.getElementById('quick-bar').style.display = 'none';
-  addMsg('user', text, false);
-  showTyping();
-  setTimeout(() => {
-    removeTyping();
-    const intent = detectIntent(text);
-    if (intent) {
-      addMsg('ai', buildDiagHTML(KB[intent]), true);
-    } else {
-      addMsg('ai', "I need a bit more detail to build an accurate case profile. Which McElroy machine model are you on? At what point in the fusion cycle does the issue occur — heating, carriage, cooling, or post-joint inspection? And is this a new machine or one that has been in the field?", false);
+      return h;
     }
-    document.getElementById('messages').scrollTop = 9999;
-  }, 1100);
-}
 
-function logFix(type) {
-  if (type === 'confirmed') {
-    addMsg('ai', "Fix confirmed and logged to the McElroy knowledge base. This resolution strengthens the confidence score for that failure pattern — the next technician facing this issue will see your outcome ranked first. Case closed: MCE-2026-0406-001.", false);
-    const c = document.getElementById('case-1');
-    if (c) { c.querySelector('.case-status').className='case-status resolved'; c.querySelector('.case-status').textContent='✓ Resolved'; c.style.opacity='0.6'; }
-  } else if (type === 'escalate') {
-    addMsg('ai', "Escalating to Randy Lewis with full case context attached — 23 years of McElroy service history. He'll have the complete diagnostic brief and signal profile. Average response: 4 minutes.", false);
-  } else {
-    addMsg('ai', "Understood. I'll flag this as unresolved and widen the hypothesis set. Can you describe one more thing: has anything changed recently — new batch of pipe, different site conditions, or recent maintenance on the machine?", false);
-  }
-}
+    function addMsg(role, content, isHTML) {
+      const msgs = document.getElementById('messages');
+      const wrap = document.createElement('div');
+      wrap.className = 'msg ' + role;
+      const av = document.createElement('div');
+      av.className = 'avatar ' + role;
+      av.textContent = role === 'ai' ? 'M' : 'T';
+      const bub = document.createElement('div');
+      bub.className = 'bubble ' + role;
+      if (isHTML) bub.innerHTML = content;
+      else bub.textContent = content;
+      wrap.appendChild(av);
+      wrap.appendChild(bub);
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
 
-function initChips() {
-  const chips = document.getElementById('chips');
-  SCENARIOS.forEach(s => {
-    const btn = document.createElement('button');
-    btn.className = 'chip';
-    btn.textContent = s.label;
-    btn.onclick = () => {
-      document.getElementById('userInput').value = s.text;
-      sendMsg();
-    };
-    chips.appendChild(btn);
-  });
-}
+    function showTyping() {
+      const msgs = document.getElementById('messages');
+      const wrap = document.createElement('div');
+      wrap.className = 'msg ai'; wrap.id = 'typ';
+      const av = document.createElement('div'); av.className = 'avatar ai'; av.textContent = 'M';
+      const bub = document.createElement('div'); bub.className = 'bubble ai';
+      bub.innerHTML = '<div class="typing-dots"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+      wrap.appendChild(av); wrap.appendChild(bub);
+      msgs.appendChild(wrap);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+    function removeTyping() { const t = document.getElementById('typ'); if (t) t.remove(); }
 
-window.addEventListener('load', () => {
-  initChips();
-  setTimeout(() => {
-    addMsg('ai', "Mechro diagnostic agent online — trained on McElroy TracStar, PitBull, and manual fusion machine service records, plus 62 tribal knowledge capture sessions with senior McElroy technicians. Describe the failure in plain language and I'll build a ranked diagnostic brief.", false);
-  }, 400);
-});
+    let selectedEngine = 'local-agent';
+    
+    function updateMetrics() {
+        fetch('http://localhost:8080/api/metrics/ai')
+            .then(res => res.json())
+            .then(logs => {
+                const latest = { edge: 0, ollama: 0, anthropic: 0 };
+                logs.forEach(l => {
+                    if (l.model.includes('llama')) latest.ollama = l.duration_ms;
+                    if (l.model.includes('anthropic')) latest.anthropic = l.duration_ms;
+                });
+                
+                document.getElementById('val-ollama').textContent = latest.ollama + 'ms';
+                document.getElementById('bar-ollama').style.width = Math.min(latest.ollama / 50, 100) + '%';
+                
+                document.getElementById('val-anthropic').textContent = latest.anthropic + 'ms';
+                document.getElementById('bar-anthropic').style.width = Math.min(latest.anthropic / 50, 100) + '%';
+            });
+    }
 
-document.getElementById('userInput').addEventListener('keydown', e => { if(e.key==='Enter') sendMsg(); });
-</script>
+    function initEngineSelector() {
+        const opts = document.querySelectorAll('.engine-opt');
+        opts.forEach(o => {
+            o.onclick = () => {
+                opts.forEach(x => x.classList.remove('active'));
+                o.classList.add('active');
+                selectedEngine = o.getAttribute('data-engine');
+            };
+        });
+    }
+
+    function sendMsg() {
+      const input = document.getElementById('userInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      document.getElementById('quick-bar').style.display = 'none';
+      addMsg('user', text, false);
+      showTyping();
+
+      fetch('http://localhost:8080/api/diagnose', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ description: text, machine: "TracStar 500", engine: selectedEngine })
+      })
+        .then(res => res.json())
+        .then(data => {
+          removeTyping();
+          if (data.diagnosis) {
+            addMsg('ai', buildDiagHTML(data.diagnosis, data.timing_ms), true);
+            updateMetrics();
+            if (data.engine === 'local-agent') {
+                document.getElementById('val-edge').textContent = data.timing_ms + 'ms';
+                document.getElementById('bar-edge').style.width = Math.min(data.timing_ms / 5, 100) + '%';
+            }
+          } else {
+            addMsg('ai', "Analysis failed. Please check backend logs.", false);
+          }
+        })
+        .catch(err => {
+          removeTyping();
+          addMsg('ai', "Error: " + err.message, false);
+        });
+    }
+
+    function logFix(type) {
+      if (type === 'confirmed') {
+        addMsg('ai', "Fix confirmed and logged to the McElroy knowledge base. This resolution strengthens the confidence score for that failure pattern — the next technician facing this issue will see your outcome ranked first. Case closed: MCE-2026-0406-001.", false);
+        const c = document.getElementById('case-1');
+        if (c) { c.querySelector('.case-status').className = 'case-status resolved'; c.querySelector('.case-status').textContent = '✓ Resolved'; c.style.opacity = '0.6'; }
+      } else if (type === 'escalate') {
+        addMsg('ai', "Escalating to Randy Lewis with full case context attached — 23 years of McElroy service history. He'll have the complete diagnostic brief and signal profile. Average response: 4 minutes.", false);
+      } else {
+        addMsg('ai', "Understood. I'll flag this as unresolved and widen the hypothesis set. Can you describe one more thing: has anything changed recently — new batch of pipe, different site conditions, or recent maintenance on the machine?", false);
+      }
+    }
+
+    function initChips() {
+      const chips = document.getElementById('chips');
+      SCENARIOS.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'chip';
+        btn.textContent = s.label;
+        btn.onclick = () => {
+          document.getElementById('userInput').value = s.text;
+          sendMsg();
+        };
+        chips.appendChild(btn);
+      });
+    }
+
+    window.addEventListener('load', () => {
+      initChips();
+      initEngineSelector();
+      updateMetrics();
+      setTimeout(() => {
+        addMsg('ai', "Mechro multi-engine diagnostic agent online. You can now toggle between Edge processing (C++), Local LLM (Ollama), and Cloud Reasoning (Anthropic).", false);
+      }, 400);
+    });
+
+    document.getElementById('userInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+  </script>
 </body>
+
 </html>
