@@ -606,8 +606,9 @@ async function submitIntake() {
     const diag = await fetch('http://localhost:8080/api/diagnose', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ case_id: caseId })
+      body: JSON.stringify({ case_id: caseId, engine: 'local-agent' })
     }).then(r => r.json());
+
 
     document.getElementById('diagThinking').style.display = 'none';
     document.getElementById('diagOutput').innerHTML = `<strong>Diagnosis for Case ${escHtml(caseId)}:</strong> ${escHtml(diag.diagnosis?.summary || 'No summary returned')}`;

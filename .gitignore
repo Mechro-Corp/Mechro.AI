@@ -20,3 +20,4 @@ yarn-error.log*
 .antigravity
 logs/
 mechro_agent
+mechro-clang/mechro_agent

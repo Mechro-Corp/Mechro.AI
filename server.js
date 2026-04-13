@@ -194,8 +194,15 @@ const server = http.createServer((req, res) => {
                 const data = JSON.parse(body);
                 const engine = data.engine || 'local-agent';
                 
+                // If case_id is provided, try to populate description from the stored cases
+                if (data.case_id && !data.description) {
+                    const foundCase = db.cases.find(c => c.id === data.case_id);
+                    if (foundCase) data.description = foundCase.description;
+                }
+                
                 console.log(`-> Phase 1: Python Perception (Input: "${data.description || ''}")`);
                 const perception = await runPythonPerception(data.description || "");
+
 
                 let diagnosis = { summary: "Engine selection failed." };
                 let timing = 0;
