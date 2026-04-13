@@ -26,3 +26,4 @@ This project is a hybrid diagnostic platform for McElroy equipment.
    ```
 
 3. **Open**: `index.html` in your browser.
+# Mechro.AI
