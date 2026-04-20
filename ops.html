@@ -7,26 +7,26 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #1a1108;
-  --bg2: #221a0e;
-  --bg3: #2c2010;
-  --surface: #2e2210;
-  --surface2: #3a2c16;
-  --border: rgba(210,160,60,0.15);
-  --border2: rgba(210,160,60,0.3);
-  --accent: #D85A30;
-  --accent2: #F07040;
-  --gold: #C8941A;
-  --gold2: #E8B040;
-  --text: #F0E8D8;
-  --text2: #B8A888;
-  --text3: #7A6A50;
-  --green: #4A9B5A;
-  --green2: #6ABB7A;
-  --red: #C84040;
-  --amber: #D89020;
-  --radius: 6px;
-  --radius2: 10px;
+--bg: #1a1108;
+--bg2: #221a0e;
+--bg3: #2c2010;
+--surface: #2e2210;
+--surface2: #3a2c16;
+--border: rgba(210,160,60,0.15);
+--border2: rgba(210,160,60,0.3);
+--accent: #D85A30;
+--accent2: #F07040;
+--gold: #C8941A;
+--gold2: #E8B040;
+--text: #F0E8D8;
+--text2: #B8A888;
+--text3: #7A6A50;
+--green: #4A9B5A;
+--green2: #6ABB7A;
+--red: #C84040;
+--amber: #D89020;
+--radius: 6px;
+--radius2: 10px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
@@ -216,216 +216,220 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(-
 
 <!-- Topbar -->
 <header class="topbar">
-  <div class="logo">
-    <div class="logo-mark"><span></span><span></span><span></span></div>
-    MECHRO
-  </div>
-  <span class="topbar-client">// McElroy Manufacturing · Tulsa, OK</span>
-  <div class="topbar-right">
-    <div class="live-badge"><div class="live-dot"></div>LIVE OPS</div>
-    <div class="topbar-time" id="clockDisplay">--:--:--</div>
-    <a href="index.html" class="btn btn-secondary" style="margin-left: 10px; text-decoration: none;">AI Diagnostic Agent</a>
-  </div>
+<div class="logo">
+<div class="logo-mark"><span></span><span></span><span></span></div>
+MECHRO
+</div>
+<span class="topbar-client">// McElroy Manufacturing · Tulsa, OK</span>
+<div class="topbar-right">
+<div class="live-badge"><div class="live-dot"></div>LIVE OPS</div>
+<div class="topbar-time" id="clockDisplay">--:--:--</div>
+<a href="index.html" class="btn btn-secondary" style="margin-left: 10px; text-decoration: none;">AI Diagnostic Agent</a>
+</div>
 </header>
 
 <!-- Sidebar -->
 <nav class="sidebar">
-  <div class="nav-section">Operations</div>
-  <div class="nav-item active" onclick="showView('dashboard')">
-    Dashboard
-  </div>
-  <div class="nav-item" onclick="showView('intake')">
-    New Case
-  </div>
-  <div class="nav-item" onclick="showView('tickets')">
-    All Cases
-    <span class="nav-badge" id="openBadge">3</span>
-  </div>
+<div class="nav-section">Operations</div>
+<div class="nav-item active" onclick="showView('dashboard')">
+Dashboard
+</div>
+<div class="nav-item" onclick="showView('intake')">
+New Case
+</div>
+<div class="nav-item" onclick="showView('tickets')">
+All Cases
+<span class="nav-badge" id="openBadge">3</span>
+</div>
 
-  <div class="nav-section">Tools</div>
-  <div class="nav-item" onclick="showView('diagnose')">
-    AI Diagnostics
-  </div>
-  <div class="nav-item" onclick="showView('parts')">
-    Parts Lookup
-  </div>
-  <div class="nav-item" onclick="showView('escalate')">
-    Escalation
-    <span class="nav-badge amber" id="escBadge">1</span>
-  </div>
+<div class="nav-section">Tools</div>
+<div class="nav-item" onclick="showView('diagnose')">
+AI Diagnostics
+</div>
+<div class="nav-item" onclick="showView('parts')">
+Parts Lookup
+</div>
+<div class="nav-item" onclick="showView('escalate')">
+Escalation
+<span class="nav-badge amber" id="escBadge">1</span>
+</div>
 
-  <div class="nav-section">Knowledge</div>
-  <div class="nav-item" onclick="showView('kb')">
-    Knowledge Base
-  </div>
+<div class="nav-section">Knowledge</div>
+<div class="nav-item" onclick="showView('kb')">
+Knowledge Base
+</div>
 </nav>
 
 <!-- Main Content -->
 <main class="main">
 
-  <!-- DASHBOARD -->
-  <div id="view-dashboard" class="view active">
-    <div class="page-header">
-      <div class="page-title">Operations Overview</div>
-      <div class="page-sub">McElroy Manufacturing · Real-time diagnostic intelligence</div>
-    </div>
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-label">Open Cases</div>
-        <div class="stat-val red" id="dash-open">3</div>
-        <div class="stat-sub">↑2 from yesterday</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Avg. Diagnosis Time</div>
-        <div class="stat-val amber">4.2<span style="font-size:14px;color:var(--text3)"> min</span></div>
-        <div class="stat-sub">↓18% vs manual</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Resolved Today</div>
-        <div class="stat-val green" id="dash-resolved">7</div>
-        <div class="stat-sub">92% first-contact fix</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Downtime Prevented</div>
-        <div class="stat-val">$<span id="dash-savings">2.1</span>M</div>
-        <div class="stat-sub">Est. this month</div>
-      </div>
-    </div>
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="view active">
+<div class="page-header">
+<div class="page-title">Operations Overview</div>
+<div class="page-sub">McElroy Manufacturing · Real-time diagnostic intelligence</div>
+</div>
+<div class="stats-row">
+<div class="stat-card">
+<div class="stat-label">Open Cases</div>
+<div class="stat-val red" id="dash-open">3</div>
+<div class="stat-sub">↑2 from yesterday</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Avg. Diagnosis Time</div>
+<div class="stat-val amber">4.2<span style="font-size:14px;color:var(--text3)"> min</span></div>
+<div class="stat-sub">↓18% vs manual</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Resolved Today</div>
+<div class="stat-val green" id="dash-resolved">7</div>
+<div class="stat-sub">92% first-contact fix</div>
+</div>
+<div class="stat-card">
+<div class="stat-label">Downtime Prevented</div>
+<div class="stat-val">$<span id="dash-savings">2.1</span>M</div>
+<div class="stat-sub">Est. this month</div>
+</div>
+</div>
 
-    <div class="dash-grid">
-      <div class="card">
-        <div class="card-title"><div class="dot"></div>Cases by Machine Type — Last 30 Days</div>
-        <div class="chart-area" id="machineChart"></div>
-      </div>
-      <div class="card">
-        <div class="card-title"><div class="dot"></div>Top Failure Categories</div>
-        <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;" id="failureChart"></div>
-      </div>
-    </div>
+<div class="dash-grid">
+<div class="card">
+<div class="card-title"><div class="dot"></div>Cases by Machine Type — Last 30 Days</div>
+<div class="chart-area" id="machineChart"></div>
+</div>
+<div class="card">
+<div class="card-title"><div class="dot"></div>Top Failure Categories</div>
+<div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;" id="failureChart"></div>
+</div>
+</div>
 
-    <div class="card">
-      <div class="card-title"><div class="dot"></div>Recent Activity</div>
-      <div class="ticket-list-header">
-        <span>ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Time</span>
-      </div>
-      <div class="ticket-list" id="recentTickets"></div>
-    </div>
-  </div>
+<div class="card">
+<div class="card-title"><div class="dot"></div>Recent Activity</div>
+<div class="ticket-list-header">
+<span>ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Time</span>
+</div>
+<div class="ticket-list" id="recentTickets"></div>
+</div>
+</div>
 
-  <!-- INTAKE -->
-  <div id="view-intake" class="view">
-    <div class="page-header">
-      <div class="page-title">New Case Intake</div>
-      <div class="page-sub">Describe the issue — the AI agent will extract a structured diagnostic profile</div>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 380px; gap:20px;">
-      <div>
-        <div class="card">
-          <div class="card-title"><div class="dot"></div>Case Details</div>
-          <div class="form-grid">
-            <div class="field">
-              <label>Machine Model</label>
-              <select id="intakeMachine">
-                <option value="">Select machine...</option>
-                <option>TracStar 28</option>
-                <option>TracStar 250</option>
-                <option>TracStar 412</option>
-                <option>TracStar 500</option>
-                <option>MegaMc</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Serial / Asset #</label>
-              <input type="text" id="intakeSerial" placeholder="MCE-XXXXXX" />
-            </div>
-          </div>
-          <div class="field">
-            <label>Describe the issue in plain language</label>
-            <textarea id="intakeDesc" placeholder="e.g. The TracStar 500 is not holding fusion pressure..."></textarea>
-          </div>
-          <div style="display:flex; gap:10px; margin-top:4px;">
-            <button class="btn btn-primary" id="intakeSubmitBtn" onclick="submitIntake()">Run AI Diagnosis →</button>
-            <button class="btn btn-secondary" onclick="clearIntake()">Clear</button>
-          </div>
-        </div>
+<!-- INTAKE -->
+<div id="view-intake" class="view">
+<div class="page-header">
+<div class="page-title">New Case Intake</div>
+<div class="page-sub">Describe the issue — the AI agent will extract a structured diagnostic profile</div>
+</div>
+<div style="display:grid; grid-template-columns:1fr 380px; gap:20px;">
+<div>
+<div class="card">
+<div class="card-title"><div class="dot"></div>Case Details</div>
+<div class="form-grid">
+<div class="field">
+<label>Machine Model</label>
+<select id="intakeMachine">
+<option value="">Select machine...</option>
+<option>TracStar 28</option>
+<option>TracStar 250</option>
+<option>TracStar 412</option>
+<option>TracStar 500</option>
+<option>MegaMc</option>
+</select>
+</div>
+<div class="field">
+<label>Serial / Asset #</label>
+<input type="text" id="intakeSerial" placeholder="MCE-XXXXXX" />
+</div>
+</div>
+<div class="field">
+<label>Describe the issue in plain language</label>
+<textarea id="intakeDesc" placeholder="e.g. The TracStar 500 is not holding fusion pressure..."></textarea>
+</div>
+<div style="display:flex; gap:10px; margin-top:4px;">
+<button class="btn btn-primary" id="intakeSubmitBtn" onclick="submitIntake()">Run AI Diagnosis →</button>
+<button class="btn btn-secondary" onclick="clearIntake()">Clear</button>
+</div>
+</div>
 
-        <div class="diag-stream" id="diagStream">
-          <div class="thinking" id="diagThinking"><div class="spinner"></div>Analyzing case against McElroy knowledge base...</div>
-          <div id="diagOutput"></div>
-        </div>
+<div class="diag-stream" id="diagStream">
+<div class="thinking" id="diagThinking"><div class="spinner"></div>Analyzing case against McElroy knowledge base...</div>
+<div id="diagOutput"></div>
+</div>
 
-        <div id="hypSection" style="display:none;">
-          <div class="card" style="margin-top:16px;">
-            <div class="card-title"><div class="dot"></div>Ranked Failure Hypotheses</div>
-            <div class="hyp-list" id="hypList"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<div id="hypSection" style="display:none;">
+<div class="card" style="margin-top:16px;">
+<div class="card-title"><div class="dot"></div>Ranked Failure Hypotheses</div>
+<div class="hyp-list" id="hypList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
 
-  <!-- ALL CASES -->
-  <div id="view-tickets" class="view">
-    <div class="page-header">
-      <div class="page-title">All Cases</div>
-      <div class="page-sub">Full issue pipeline — intake through resolution</div>
-    </div>
-    <div class="ticket-list-header">
-      <span>Case ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Opened</span>
-    </div>
-    <div class="ticket-list" id="allTickets"></div>
-  </div>
+<!-- ALL CASES -->
+<div id="view-tickets" class="view">
+<div class="page-header">
+<div class="page-title">All Cases</div>
+<div class="page-sub">Full issue pipeline — intake through resolution</div>
+</div>
+<div class="ticket-list-header">
+<span>Case ID</span><span>Issue</span><span>Machine</span><span>Status</span><span>Opened</span>
+</div>
+<div class="ticket-list" id="allTickets"></div>
+</div>
 
-  <!-- DIAGNOSE -->
-  <div id="view-diagnose" class="view">
-    <div class="page-header">
-      <div class="page-title">AI Diagnostic Agent</div>
-      <div class="page-sub">Ask anything about McElroy equipment</div>
-    </div>
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div class="chat-messages" id="diagChatMessages"></div>
-      <div class="chat-input-row">
-        <input class="chat-input" id="diagChatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendDiagChat()" />
-        <button class="btn btn-primary" onclick="sendDiagChat()">Ask →</button>
-      </div>
-    </div>
-  </div>
+<!-- DIAGNOSE -->
+<div id="view-diagnose" class="view">
+<div class="page-header">
+<div class="page-title">AI Diagnostic Agent</div>
+<div class="page-sub">Ask anything about McElroy equipment</div>
+</div>
+<div class="card" style="display:flex; flex-direction:column;">
+<div class="chat-messages" id="diagChatMessages"></div>
+<div class="chat-input-row">
+<input class="chat-input" id="diagChatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendDiagChat()" />
+<button class="btn btn-primary" onclick="sendDiagChat()">Ask →</button>
+</div>
+</div>
+</div>
 
-  <!-- PARTS -->
-  <div id="view-parts" class="view">
-    <div class="page-header">
-      <div class="page-title">Parts Lookup</div>
-      <div class="page-sub">Search McElroy parts catalog</div>
-    </div>
-    <div class="parts-grid" id="partsGrid"></div>
-  </div>
+<!-- PARTS -->
+<div id="view-parts" class="view">
+<div class="page-header">
+<div class="page-title">Parts Lookup</div>
+<div class="page-sub">Search McElroy parts catalog</div>
+</div>
+<div class="parts-grid" id="partsGrid"></div>
+</div>
 
-  <!-- ESCALATION -->
-  <div id="view-escalate" class="view">
-    <div class="page-header">
-      <div class="page-title">Escalation Center</div>
-    </div>
-    <div class="card">
-       <div class="card-title"><div class="dot"></div>Select Escalation Level</div>
-       <div class="esc-level">
-          <div class="esc-option selected" id="escL1" onclick="selectEscLevel(1)">
-            <div class="esc-option-title">Senior Tech On-Site</div>
-          </div>
-          <div class="esc-option" id="escL2" onclick="selectEscLevel(2)">
-            <div class="esc-option-title">Tech Support</div>
-          </div>
-       </div>
-       <button class="btn btn-primary" style="margin-top: 15px;" onclick="submitEscalation()">Send Escalation</button>
-    </div>
-  </div>
+<!-- ESCALATION -->
+<div id="view-escalate" class="view">
+<div class="page-header">
+<div class="page-title">Escalation Center</div>
+</div>
+<div class="card">
+<div class="card-title"><div class="dot"></div>Select Escalation Level</div>
+<div class="esc-level">
+<div class="esc-option selected" id="escL1" onclick="selectEscLevel(1)">
+<div class="esc-option-title">Senior Tech On-Site</div>
+</div>
+<div class="esc-option" id="escL2" onclick="selectEscLevel(2)">
+<div class="esc-option-title">Tech Support</div>
+</div>
+</div>
+<div style="margin-top:14px;">
+<input id="escCaseId" placeholder="Case ID (e.g. MCE-101)" style="width:100%;background:#0E1117;border:1px solid #252A3A;border-radius:4px;color:#E8E2D5;font-size:13px;padding:8px 10px;outline:none;margin-bottom:8px;">
+<textarea id="escNotes" placeholder="Escalation notes..." style="width:100%;background:#0E1117;border:1px solid #252A3A;border-radius:4px;color:#E8E2D5;font-size:13px;padding:8px 10px;outline:none;resize:none;height:70px;"></textarea>
+</div>
+<button class="btn btn-primary" style="margin-top: 10px;" onclick="submitEscalation()">Send Escalation</button>
+</div>
+</div>
 
-  <!-- KNOWLEDGE BASE -->
-  <div id="view-kb" class="view">
-    <div class="page-header">
-      <div class="page-title">Knowledge Base</div>
-    </div>
-    <div id="kbEntries"></div>
-  </div>
+<!-- KNOWLEDGE BASE -->
+<div id="view-kb" class="view">
+<div class="page-header">
+<div class="page-title">Knowledge Base</div>
+</div>
+<div id="kbEntries"></div>
+</div>
 
 </main>
 </div>
@@ -436,214 +440,297 @@ let PARTS = [];
 let KB_ENTRIES = [];
 
 function fmtDate(iso) {
-  if (!iso) return '--';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '--';
-  return d.toLocaleTimeString('en-US', { hour12: false });
+if (!iso) return '--';
+const d = new Date(iso);
+if (Number.isNaN(d.getTime())) return '--';
+return d.toLocaleTimeString('en-US', { hour12: false });
 }
 
 function escHtml(s) {
-  return String(s ?? '')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+return String(s ?? '')
+.replaceAll('&', '&amp;')
+.replaceAll('<', '&lt;')
+.replaceAll('>', '&gt;')
+.replaceAll('"', '&quot;')
+.replaceAll("'", '&#39;');
 }
 
 function statusClass(status) {
-  if (status === 'diagnosed' || status === 'diagnosing') return 'status-diag';
-  if (status === 'resolved') return 'status-resolved';
-  if (status === 'escalated') return 'status-escalated';
-  return 'status-open';
+if (status === 'diagnosed' || status === 'diagnosing') return 'status-diag';
+if (status === 'resolved') return 'status-resolved';
+if (status === 'escalated') return 'status-escalated';
+return 'status-open';
 }
 
 async function loadData() {
-  try {
-    const dash = await fetch('http://localhost:8080/api/dashboard').then(r => r.json());
-    document.getElementById('dash-open').textContent = dash.open_cases;
-    document.getElementById('dash-resolved').textContent = dash.resolved_today;
-    document.getElementById('dash-savings').textContent = (dash.downtime_prevented_usd / 1000000).toFixed(1);
+try {
+const dash = await fetch('http://localhost:8080/api/dashboard').then(r => r.json());
+document.getElementById('dash-open').textContent = dash.open_cases;
+document.getElementById('dash-resolved').textContent = dash.resolved_today;
+document.getElementById('dash-savings').textContent = (dash.downtime_prevented_usd / 1000000).toFixed(1);
 
-    const cases = await fetch('http://localhost:8080/api/cases').then(r => r.json());
-    CASES = Array.isArray(cases.cases) ? cases.cases : [];
-    const openCount = CASES.filter(c => c.status === 'open' || c.status === 'diagnosing' || c.status === 'diagnosed').length;
-    const escalatedCount = CASES.filter(c => c.status === 'escalated').length;
-    document.getElementById('openBadge').textContent = String(openCount);
-    document.getElementById('escBadge').textContent = String(escalatedCount);
-    renderTicketList('recentTickets', CASES);
-    renderTicketList('allTickets', CASES);
+const cases = await fetch('http://localhost:8080/api/cases').then(r => r.json());
+CASES = Array.isArray(cases.cases) ? cases.cases : [];
+const openCount = CASES.filter(c => c.status === 'open' || c.status === 'diagnosing' || c.status === 'diagnosed').length;
+const escalatedCount = CASES.filter(c => c.status === 'escalated').length;
+document.getElementById('openBadge').textContent = String(openCount);
+document.getElementById('escBadge').textContent = String(escalatedCount);
+renderTicketList('recentTickets', CASES);
+renderTicketList('allTickets', CASES);
 
-    const partsRes = await fetch('/api/parts').then(r => r.json());
-    PARTS = Array.isArray(partsRes.parts) ? partsRes.parts : [];
-    renderParts();
+const partsRes = await fetch('/api/parts').then(r => r.json());
+PARTS = Array.isArray(partsRes.parts) ? partsRes.parts : [];
+renderParts();
 
-    const kbRes = await fetch('/api/kb').then(r => r.json());
-    KB_ENTRIES = Array.isArray(kbRes.kb) ? kbRes.kb : [];
-    renderKB();
+const kbRes = await fetch('/api/kb').then(r => r.json());
+KB_ENTRIES = Array.isArray(kbRes.kb) ? kbRes.kb : [];
+renderKB();
 
-    renderMachineChart(dash.machine_breakdown || []);
-    renderFailureChart(dash.failure_breakdown || []);
-  } catch (err) {
-    console.error("Mechro Server not available:", err);
-  }
+renderMachineChart(dash.machine_breakdown || []);
+renderFailureChart(dash.failure_breakdown || []);
+} catch (err) {
+console.error("Mechro Server not available:", err);
+}
 }
 
 function showView(id) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('view-' + id).classList.add('active');
+document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+document.getElementById('view-' + id).classList.add('active');
 }
 
 function updateClock() {
-  document.getElementById('clockDisplay').textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
+document.getElementById('clockDisplay').textContent = new Date().toLocaleTimeString('en-US', { hour12: false });
 }
 setInterval(updateClock, 1000);
 updateClock();
 
 function renderDashboard() {
-  const machineChart = document.getElementById('machineChart');
-  machineChart.innerHTML = '<div class="bar-col" style="height:80px;"><span class="bar-label">TracStar</span></div>';
-  renderTicketList('recentTickets', CASES);
+const machineChart = document.getElementById('machineChart');
+machineChart.innerHTML = '<div class="bar-col" style="height:80px;"><span class="bar-label">TracStar</span></div>';
+renderTicketList('recentTickets', CASES);
 }
 
 function renderTicketList(containerId, cases) {
-  const container = document.getElementById(containerId);
-  container.innerHTML = cases.map(c => `
-    <div class="ticket-row">
-      <span class="ticket-id">${escHtml(c.id)}</span>
-      <span class="ticket-desc">${escHtml(c.description || '(no description)')}</span>
-      <span class="ticket-machine">${escHtml(c.machine || '--')}</span>
-      <span class="status-pill ${statusClass(c.status)}">${escHtml((c.status || 'open').toUpperCase())}</span>
-      <span class="ticket-time">${fmtDate(c.created_at)}</span>
-    </div>`).join('');
+const container = document.getElementById(containerId);
+container.innerHTML = cases.map(c => `
+<div class="ticket-row">
+<span class="ticket-id">${escHtml(c.id)}</span>
+<span class="ticket-desc">${escHtml(c.description || '(no description)')}</span>
+<span class="ticket-machine">${escHtml(c.machine || '--')}</span>
+<span class="status-pill ${statusClass(c.status)}">${escHtml((c.status || 'open').toUpperCase())}</span>
+<span class="ticket-time">${fmtDate(c.created_at)}</span>
+</div>`).join('');
 }
 
 function renderParts() {
-  const container = document.getElementById('partsGrid');
-  container.innerHTML = PARTS.map(p => {
-    const stockClass = p.stock_status === 'in' ? 'in-stock' : p.stock_status === 'low' ? 'low-stock' : 'no-stock';
-    return `
-      <div class="part-card">
-        <div class="part-num">${escHtml(p.number)}</div>
-        <div class="part-name">${escHtml(p.name)}</div>
-        <div class="part-machine">${escHtml(p.machine)}</div>
-        <div class="part-stock">
-          <span class="stock-dot ${stockClass}"></span>
-          <span>${escHtml(p.stock_status)} (${escHtml(p.qty_in_stock)})</span>
-        </div>
-      </div>`;
-  }).join('');
+const container = document.getElementById('partsGrid');
+container.innerHTML = PARTS.map(p => {
+const stockClass = p.stock_status === 'in' ? 'in-stock' : p.stock_status === 'low' ? 'low-stock' : 'no-stock';
+return `
+<div class="part-card">
+<div class="part-num">${escHtml(p.number)}</div>
+<div class="part-name">${escHtml(p.name)}</div>
+<div class="part-machine">${escHtml(p.machine)}</div>
+<div class="part-stock">
+<span class="stock-dot ${stockClass}"></span>
+<span>${escHtml(p.stock_status)} (${escHtml(p.qty_in_stock)})</span>
+</div>
+</div>`;
+}).join('');
 }
 
 function renderKB() {
-  const container = document.getElementById('kbEntries');
-  if (!KB_ENTRIES.length) {
-    container.innerHTML = '<div class="empty"><div class="empty-icon">📘</div>No knowledge entries yet.</div>';
-    return;
-  }
-  container.innerHTML = KB_ENTRIES.map(e => `
-    <div class="card">
-      <div class="card-title"><div class="dot"></div>${escHtml(e.title)}</div>
-      <div style="font-size:12px;color:var(--text3);margin-bottom:10px;">${escHtml(e.machine || 'All models')} · references: ${escHtml(e.reference_count)}</div>
-      <div style="font-size:13px;line-height:1.7;color:var(--text2);">${escHtml(e.fix)}</div>
-    </div>
-  `).join('');
+const container = document.getElementById('kbEntries');
+if (!KB_ENTRIES.length) {
+container.innerHTML = '<div class="empty"><div class="empty-icon">📘</div>No knowledge entries yet.</div>';
+return;
+}
+container.innerHTML = KB_ENTRIES.map(e => `
+<div class="card">
+<div class="card-title"><div class="dot"></div>${escHtml(e.title)}</div>
+<div style="font-size:12px;color:var(--text3);margin-bottom:10px;">${escHtml(e.machine || 'All models')} · references: ${escHtml(e.reference_count)}</div>
+<div style="font-size:13px;line-height:1.7;color:var(--text2);">${escHtml(e.fix)}</div>
+</div>
+`).join('');
 }
 
 function renderMachineChart(items) {
-  const chart = document.getElementById('machineChart');
-  if (!items.length) {
-    chart.innerHTML = '<div class="empty" style="padding:20px 0;">No machine data</div>';
-    return;
-  }
-  const max = Math.max(...items.map(i => i.count || 0), 1);
-  chart.innerHTML = items.map(i => `
-    <div class="bar-col" style="height:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}px;">
-      <span class="bar-label">${escHtml(i.name)}</span>
-    </div>
-  `).join('');
+const chart = document.getElementById('machineChart');
+if (!items.length) {
+chart.innerHTML = '<div class="empty" style="padding:20px 0;">No machine data</div>';
+return;
+}
+const max = Math.max(...items.map(i => i.count || 0), 1);
+chart.innerHTML = items.map(i => `
+<div class="bar-col" style="height:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}px;">
+<span class="bar-label">${escHtml(i.name)}</span>
+</div>
+`).join('');
 }
 
 function renderFailureChart(items) {
-  const chart = document.getElementById('failureChart');
-  if (!items.length) {
-    chart.innerHTML = '<div class="empty" style="padding:10px 0;">No failure data</div>';
-    return;
-  }
-  const max = Math.max(...items.map(i => i.count || 0), 1);
-  chart.innerHTML = items.map(i => `
-    <div style="display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;">
-      <div style="font-size:11px;color:var(--text2);">${escHtml(i.name)}</div>
-      <div style="height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;">
-        <div style="height:100%;width:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}%;background:var(--accent);"></div>
-      </div>
-      <div style="font-size:11px;color:var(--gold2);text-align:right;">${escHtml(i.count)}</div>
-    </div>
-  `).join('');
+const chart = document.getElementById('failureChart');
+if (!items.length) {
+chart.innerHTML = '<div class="empty" style="padding:10px 0;">No failure data</div>';
+return;
+}
+const max = Math.max(...items.map(i => i.count || 0), 1);
+chart.innerHTML = items.map(i => `
+<div style="display:grid;grid-template-columns:150px 1fr 28px;gap:10px;align-items:center;">
+<div style="font-size:11px;color:var(--text2);">${escHtml(i.name)}</div>
+<div style="height:8px;background:var(--bg2);border-radius:4px;overflow:hidden;">
+<div style="height:100%;width:${Math.max(8, Math.round(((i.count || 0) / max) * 100))}%;background:var(--accent);"></div>
+</div>
+<div style="font-size:11px;color:var(--gold2);text-align:right;">${escHtml(i.count)}</div>
+</div>
+`).join('');
 }
 
 async function submitIntake() {
-  const machine = document.getElementById('intakeMachine').value;
-  const serial = document.getElementById('intakeSerial').value;
-  const desc = document.getElementById('intakeDesc').value;
-  const stream = document.getElementById('diagStream');
-  
-  if (!desc) return alert("Please describe the issue.");
-  
-  stream.classList.add('active');
-  document.getElementById('diagThinking').style.display = 'flex';
-  document.getElementById('diagOutput').innerHTML = '';
+const machine = document.getElementById('intakeMachine').value;
+const serial = document.getElementById('intakeSerial').value;
+const desc = document.getElementById('intakeDesc').value;
+const stream = document.getElementById('diagStream');
 
-  try {
-    const postRes = await fetch('http://localhost:8080/api/cases', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ machine, serial, description: desc })
-    }).then(r => r.json());
+if (!desc) return alert("Please describe the issue.");
 
-    const caseId = postRes.case.id;
-    const diag = await fetch('http://localhost:8080/api/diagnose', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ case_id: caseId, engine: 'local-agent' })
-    }).then(r => r.json());
+stream.classList.add('active');
+document.getElementById('diagThinking').style.display = 'flex';
+document.getElementById('diagOutput').innerHTML = '';
+
+try {
+const postRes = await fetch('http://localhost:8080/api/cases', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ machine, serial, description: desc })
+}).then(r => r.json());
+
+const caseId = postRes.case.id;
+const diag = await fetch('http://localhost:8080/api/diagnose', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ case_id: caseId, engine: 'cpp-agent' })
+}).then(r => r.json());
 
 
-    document.getElementById('diagThinking').style.display = 'none';
-    document.getElementById('diagOutput').innerHTML = `<strong>Diagnosis for Case ${escHtml(caseId)}:</strong> ${escHtml(diag.diagnosis?.summary || 'No summary returned')}`;
-    document.getElementById('hypSection').style.display = 'block';
-    renderHypotheses(diag.diagnosis?.hypotheses || []);
-    
-    // Update local lists
-    loadData();
-  } catch (err) {
-    document.getElementById('diagOutput').innerHTML = "Error: " + err.message;
-  }
+document.getElementById('diagThinking').style.display = 'none';
+document.getElementById('diagOutput').innerHTML = `<strong>Diagnosis for Case ${escHtml(caseId)}:</strong> ${escHtml(diag.diagnosis?.summary || 'No summary returned')}`;
+document.getElementById('hypSection').style.display = 'block';
+renderHypotheses(diag.diagnosis?.hypotheses || []);
+
+// Update local lists
+loadData();
+} catch (err) {
+document.getElementById('diagOutput').innerHTML = "Error: " + err.message;
+}
 }
 
 function renderHypotheses(hypotheses) {
-  const list = document.getElementById('hypList');
-  list.innerHTML = hypotheses.map(h => {
-    const confidence = Number(h.confidence || 0);
-    const color = confidence >= 70 ? 'var(--accent)' : confidence >= 45 ? 'var(--gold2)' : 'var(--text3)';
-    const parts = Array.isArray(h.parts) ? h.parts : [];
-    return `
-      <div class="hyp-card">
-        <div class="hyp-header">
-          <span class="hyp-rank">RANK ${escHtml(h.rank)}</span>
-          <span class="hyp-title">${escHtml(h.title)}</span>
-        </div>
-        <div class="conf-bar"><div class="conf-fill" style="width:${confidence}%;background:${color};"></div></div>
-        <div class="hyp-action">${escHtml(h.action || '')}</div>
-        ${parts.length ? `<div class="hyp-parts">${parts.map(p => `<span class="part-tag">${escHtml(p)}</span>`).join('')}</div>` : ''}
-      </div>`;
-  }).join('');
+const list = document.getElementById('hypList');
+list.innerHTML = hypotheses.map(h => {
+const confidence = Number(h.confidence || 0);
+const color = confidence >= 70 ? 'var(--accent)' : confidence >= 45 ? 'var(--gold2)' : 'var(--text3)';
+const parts = Array.isArray(h.parts) ? h.parts : [];
+return `
+<div class="hyp-card">
+<div class="hyp-header">
+<span class="hyp-rank">RANK ${escHtml(h.rank)}</span>
+<span class="hyp-title">${escHtml(h.title)}</span>
+</div>
+<div class="conf-bar"><div class="conf-fill" style="width:${confidence}%;background:${color};"></div></div>
+<div class="hyp-action">${escHtml(h.action || '')}</div>
+${parts.length ? `<div class="hyp-parts">${parts.map(p => `<span class="part-tag">${escHtml(p)}</span>`).join('')}</div>` : ''}
+</div>`;
+}).join('');
+}
+
+
+// ─── clearIntake ──────────────────────────────────────────────
+function clearIntake() {
+document.getElementById('intakeMachine').value = '';
+document.getElementById('intakeSerial').value = '';
+document.getElementById('intakeDesc').value = '';
+document.getElementById('diagThinking').style.display = 'none';
+document.getElementById('diagOutput').innerHTML = '';
+document.getElementById('hypSection').style.display = 'none';
+}
+
+// ─── sendDiagChat ─────────────────────────────────────────────
+async function sendDiagChat() {
+const input = document.getElementById('diagChatInput');
+const text = input.value.trim();
+if (!text) return;
+input.value = '';
+
+const chatBox = document.getElementById('diagChatMessages');
+chatBox.innerHTML += `<div style="margin-bottom:8px;padding:8px 12px;background:rgba(232,160,32,.1);border-radius:4px;font-size:12px;"><strong>Tech:</strong> ${escHtml(text)}</div>`;
+chatBox.innerHTML += `<div style="margin-bottom:8px;padding:8px 12px;background:rgba(59,142,234,.1);border-radius:4px;font-size:12px;" id="chatTyping"><strong>Agent:</strong> Thinking...</div>`;
+chatBox.scrollTop = chatBox.scrollHeight;
+
+try {
+const res = await fetch('http://localhost:8080/api/diagnose', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ description: text, engine: 'cpp-agent' })
+});
+const data = await res.json();
+const reply = data.diagnosis?.summary || data.diagnosis?.probable_cause || 'No response from agent.';
+const ct=document.getElementById('chatTyping'); if(ct) ct.innerHTML='<strong>Agent:</strong> '+reply;
+} catch (e) {
+const ct2=document.getElementById('chatTyping'); if(ct2) ct2.innerHTML='<strong>Agent:</strong> Offline: '+e.message;
+}
+chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// ─── selectEscLevel ───────────────────────────────────────────
+let _escLevel = 1;
+function selectEscLevel(level) {
+_escLevel = level;
+document.querySelectorAll('.esc-option').forEach(el => el.classList.remove('selected'));
+const el = document.getElementById('escL' + level);
+if (el) el.classList.add('selected');
+}
+
+// ─── submitEscalation ─────────────────────────────────────────
+async function submitEscalation() {
+const notes = document.getElementById('escNotes')?.value?.trim() || '';
+const caseId = document.getElementById('escCaseId')?.value?.trim() || 'MANUAL';
+
+const payload = {
+level: _escLevel,
+case_id: caseId,
+notes,
+timestamp: new Date().toISOString()
+};
+
+try {
+// Log escalation as a case update
+await fetch('http://localhost:8080/api/cases', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+description: `ESCALATION L${_escLevel}: ${notes}`,
+status: 'escalated',
+machine: caseId
+})
+});
+alert(`Escalation Level ${_escLevel} submitted for ${caseId}. Case logged.`);
+loadData();
+showView('tickets');
+} catch (e) {
+alert('Escalation failed: ' + e.message);
+}
+}
+
+// ─── renderCases (alias — renderTicketList handles this) ──────
+function renderCases(cases) {
+renderTicketList('allTickets', cases);
 }
 
 window.addEventListener('load', () => {
-  loadData();
-  showView('dashboard');
+loadData();
+showView('dashboard');
 });
 </script>
 </body>

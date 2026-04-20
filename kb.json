@@ -1,0 +1,1002 @@
+[
+  {
+    "keywords": ["heater", "not heating", "cold", "no heat", "temperature", "reaching"],
+    "summary": "Heater plate not reaching set temperature",
+    "root_cause": "Blown fuse, failed SSR, or broken heating element",
+    "solution": "Check main fuse continuity; test SSR with multimeter; measure element resistance — replace if open circuit.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "RLY-SSR Solid State Relay, FUS-MAIN Fuse Kit"
+  },
+  {
+    "keywords": ["heater", "uneven", "hot spot", "cold spot", "pyrometer"],
+    "summary": "Uneven heat distribution across heater plate",
+    "root_cause": "Coating contamination, damaged element zone, or plate warping",
+    "solution": "Clean plate with lint-free non-synthetic cloth. Verify with calibrated pyrometer across 5 zones. Replace plate if delta >10°F.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-PLT Heater Plate, HTR-COAT Heater Coating"
+  },
+  {
+    "keywords": ["heater", "overheat", "too hot", "exceeding"],
+    "summary": "Heater plate temperature exceeding setpoint",
+    "root_cause": "SSR stuck in closed (on) position or RTD reading low",
+    "solution": "Power off immediately. Test SSR — replace if stuck closed. Verify RTD resistance matches spec.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "RLY-SSR Solid State Relay, SNS-RTD RTD Sensor"
+  },
+  {
+    "keywords": ["rtd", "sensor", "error", "open circuit"],
+    "summary": "RTD sensor error code or open circuit fault",
+    "root_cause": "RTD wire break, connector corrosion, or sensor element failure",
+    "solution": "Test RTD continuity at connector. Replace sensor if open. Check extension cord connector for corrosion.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "SNS-RTD RTD Sensor, CRD-ACR Heater Cord"
+  },
+  {
+    "keywords": ["rtd", "reading", "wrong", "inaccurate", "offset"],
+    "summary": "RTD temperature reading does not match pyrometer measurement",
+    "root_cause": "RTD calibration drift or incorrect RTD type installed",
+    "solution": "Verify RTD type (PT100 vs PT1000). Calibrate against NIST-traceable pyrometer. Replace if drift >5°F.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "SNS-RTD RTD Sensor"
+  },
+  {
+    "keywords": ["heater", "slow", "recovery", "thermal lag"],
+    "summary": "Heater plate taking too long to recover between fusions",
+    "root_cause": "Wind exposure, low voltage supply, or undersized generator",
+    "solution": "Shield machine from wind. Verify generator output voltage under load. Check supply cable gauge.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "coating", "worn", "sticking", "pipe sticks"],
+    "summary": "Pipe material sticking to heater plate",
+    "root_cause": "PTFE non-stick coating worn through",
+    "solution": "Replace heater plate coating or full plate. Never scrape coating — metal contamination ruins joint.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-COAT Heater Coating, HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["heater", "plate", "scratched", "gouged", "damaged"],
+    "summary": "Physical scratches or gouges on heater plate surface",
+    "root_cause": "Tool contact or transport damage",
+    "solution": "Minor scratches: re-coat if available. Deep gouges: replace plate immediately — voids will form at damage site.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["heater", "cord", "acrobat", "extension", "continuity"],
+    "summary": "Acrobat heater extension cord continuity fault",
+    "root_cause": "Internal wire break from repeated flexing or crush damage",
+    "solution": "Test cord continuity pin-to-pin. Replace cord before next use — do not tape and continue.",
+    "urgency": "Immediate",
+    "machine": "Acrobat",
+    "phase": "Heating",
+    "parts": "CRD-ACR Acrobat Heater Cord"
+  },
+  {
+    "keywords": ["heater", "insertion", "time", "short", "insufficient"],
+    "summary": "Heater insertion time below specification minimum",
+    "root_cause": "Operator rushed transition or timer not monitored",
+    "solution": "Do not proceed with fusion. Allow pipe to cool fully, re-face, and repeat heating with correct timed insertion.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["melt", "ring", "incomplete", "partial", "cold spot"],
+    "summary": "Incomplete melt ring on pipe face after heating",
+    "root_cause": "Heater plate contact gap, contamination, or cold zone on plate",
+    "solution": "Inspect plate flatness and contact. Check for contamination. Verify insertion pressure per procedure.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["heater", "insertion", "pressure", "too high"],
+    "summary": "Heater insertion pressure exceeding specification",
+    "root_cause": "Operator using fusion pressure during heating phase instead of facing pressure",
+    "solution": "Reduce carriage pressure to facing/drag pressure only during heater insertion. Review McElroy University procedure.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "removal", "slow", "changeover", "transition"],
+    "summary": "Heater-to-fusion transition time exceeding maximum",
+    "root_cause": "Operator slow on heater removal, environmental obstruction",
+    "solution": "Practice changeover drill. Clear path for heater removal before cycle begins. Target <10 seconds for most sizes.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Transition",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "storage", "case", "transport", "damage"],
+    "summary": "Heater storage case damaged — heater integrity unknown",
+    "root_cause": "Transport drop or crush",
+    "solution": "Inspect heater plate for warping, cracks, and connector damage before use. Verify pyrometer reading across full plate.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["voltage", "low", "generator", "power", "supply"],
+    "summary": "Generator or power supply voltage below heater minimum",
+    "root_cause": "Undersized generator, long cable run, or overloaded circuit",
+    "solution": "Measure supply voltage at heater connection under load. Must meet McElroy minimum spec. Use heavier gauge cable or larger generator.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["pyrometer", "mismatch", "display", "actual"],
+    "summary": "Machine display temperature does not match manual pyrometer reading",
+    "root_cause": "RTD calibration drift or pyrometer emissivity setting incorrect",
+    "solution": "Set pyrometer emissivity to 0.95 for heater plate. Calibrate RTD. Trust pyrometer as ground truth.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "SNS-RTD RTD Sensor"
+  },
+  {
+    "keywords": ["heater", "fuse", "blown", "no power"],
+    "summary": "Heater fuse blown — no power to heater circuit",
+    "root_cause": "Short circuit, overload, or SSR failure causing fuse to open",
+    "solution": "Identify cause of overcurrent before replacing fuse. Check SSR and wiring harness for fault.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "FUS-MAIN Fuse Kit, RLY-SSR Solid State Relay"
+  },
+  {
+    "keywords": ["heater", "connector", "pin", "bent", "damaged"],
+    "summary": "Heater power connector pin bent or damaged",
+    "root_cause": "Physical damage from misaligned connection",
+    "solution": "Do not force connector. Straighten or replace pin. Verify polarity before reconnecting.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "CON-KIT Connector Service Kit"
+  },
+  {
+    "keywords": ["thermal", "blanket", "insulation", "missing"],
+    "summary": "Thermal blanket or heater insulation missing or damaged",
+    "root_cause": "Lost in field or damaged during transport",
+    "solution": "Heater without insulation loses heat to ambient rapidly. Replace blanket. Critical in cold weather.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "INS-HTR Heater Insulation Blanket"
+  },
+  {
+    "keywords": ["ambient", "cold", "weather", "below freezing"],
+    "summary": "Ambient temperature below freezing affecting fusion parameters",
+    "root_cause": "Cold environment causing pipe to chill rapidly after heater removal",
+    "solution": "Extend heater soak time per McElroy cold-weather procedure. Use wind barriers. Pre-warm pipe ends if necessary.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "plate", "warped", "not flat"],
+    "summary": "Heater plate not sitting flat against pipe face",
+    "root_cause": "Plate warped from thermal shock or drop",
+    "solution": "Check plate flatness with straight edge. Replace if warped — uneven contact creates voids.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["heater", "time", "exceeded", "overcooked"],
+    "summary": "Pipe over-heated — heater in contact too long",
+    "root_cause": "Operator distraction or timer failure",
+    "solution": "Remove heater immediately. Allow pipe to cool completely. Re-face and restart from beginning.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "element", "resistance", "out of spec"],
+    "summary": "Heating element resistance measurement out of specification",
+    "root_cause": "Element degradation from thermal cycling",
+    "solution": "Test element resistance with calibrated ohmmeter. Replace heater plate if out of spec range.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": "HTR-PLT Heater Plate"
+  },
+  {
+    "keywords": ["heater", "smoke", "burning", "smell"],
+    "summary": "Smoke or burning smell from heater assembly",
+    "root_cause": "Contaminant on plate, wiring insulation breakdown, or SSR failure",
+    "solution": "Immediately power off and remove from service. Identify source before any restart.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["heater", "pe", "material", "contamination", "oil", "grease"],
+    "summary": "Heater plate contaminated with oil, grease, or pipe coating",
+    "root_cause": "Field contamination from nearby equipment or pipe exterior",
+    "solution": "Clean heater plate with isopropyl alcohol and lint-free cloth. Verify clean with white cloth wipe test.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Heating",
+    "parts": ""
+  },
+  {
+    "keywords": ["carriage", "sluggish", "slow", "movement"],
+    "summary": "Carriage moves sluggishly or with high resistance",
+    "root_cause": "Low hydraulic fluid, cold ambient temp, or guide rod friction",
+    "solution": "Check sight gauge — fill to HIGH mark. Warm up system 5 min in cold weather. Lubricate guide rods.",
+    "urgency": "Soon",
+    "machine": "TracStar",
+    "phase": "Any",
+    "parts": "HYD-FLUID Hydraulic Oil, LUB-KIT Lube Kit"
+  },
+  {
+    "keywords": ["pressure", "drop", "cooling", "hold"],
+    "summary": "Hydraulic pressure dropping during cooling hold phase",
+    "root_cause": "Cylinder seal wear (CYL-4401 degradation) allowing bypass",
+    "solution": "Measure pressure decay rate. If >10% per minute, rebuild cylinder with HYD-4401 seal kit.",
+    "urgency": "Immediate",
+    "machine": "TracStar",
+    "phase": "Cooling",
+    "parts": "HYD-4401 Seal Kit"
+  },
+  {
+    "keywords": ["hydraulic", "fluid", "low", "sight gauge"],
+    "summary": "Hydraulic fluid level below minimum on sight gauge",
+    "root_cause": "Leak or maintenance interval missed",
+    "solution": "Fill to HIGH mark with approved fluid. Inspect all fittings and hoses for leak source.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "HYD-FLUID Hydraulic Oil"
+  },
+  {
+    "keywords": ["hydraulic", "fluid", "leak", "dripping"],
+    "summary": "Visible hydraulic fluid leak",
+    "root_cause": "Fitting loose, hose worn, or cylinder rod seal failed",
+    "solution": "Identify leak source. Tighten fitting or replace hose/seal. Clean spill — hydraulic fluid is a slip hazard.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "SL-KIT Seal Kit, HSE-HYD Hose Set"
+  },
+  {
+    "keywords": ["hydraulic", "hose", "burst", "ruptured"],
+    "summary": "Hydraulic hose rupture — fluid spraying",
+    "root_cause": "Hose age, abrasion damage, or pressure spike beyond hose rating",
+    "solution": "Emergency shutdown immediately. Do not restart until hose is replaced. Inspect adjacent hoses.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "HSE-HYD Hydraulic Hose Set"
+  },
+  {
+    "keywords": ["pump", "noise", "cavitation", "whining"],
+    "summary": "Hydraulic pump producing abnormal noise or whine",
+    "root_cause": "Cavitation from low fluid level or pump inlet restriction",
+    "solution": "Check fluid level immediately. Inspect inlet filter. If noise persists after fill, pump may need replacement.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "PMP-HYD Hydraulic Pump"
+  },
+  {
+    "keywords": ["prv", "relief valve", "pressure", "not building"],
+    "summary": "System pressure not building to setpoint — PRV suspect",
+    "root_cause": "PRV set too low, stuck open, or contaminated seat",
+    "solution": "Verify PRV setting per service manual. Clean or replace PRV if contaminated.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "PRV-2200 Relief Valve"
+  },
+  {
+    "keywords": ["drag", "pressure", "high", "calibration"],
+    "summary": "Drag pressure reading higher than expected before calibration",
+    "root_cause": "Guide rod friction, pipe misalignment, or carriage binding",
+    "solution": "Run drag calibration per DataLogger procedure. Check guide rod lubrication. Verify pipe is level in clamps.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "LUB-KIT Lube Kit"
+  },
+  {
+    "keywords": ["drag", "calibration", "fail", "out of range"],
+    "summary": "Drag pressure calibration failing — out of acceptable range",
+    "root_cause": "Excessive mechanical resistance in carriage, or transducer fault",
+    "solution": "Lubricate guide rods and re-attempt calibration. If still failing, inspect transducer and carriage rollers.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "TRN-1000 Pressure Transducer, LUB-KIT Lube Kit"
+  },
+  {
+    "keywords": ["cylinder", "drift", "leaking", "seals"],
+    "summary": "Hydraulic cylinder drifting under load — position not holding",
+    "root_cause": "Internal cylinder seal bypass",
+    "solution": "Perform cylinder bypass test per service manual. If drift >1 inch/minute, rebuild cylinder.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "CYL-REB Cylinder Rebuild Kit"
+  },
+  {
+    "keywords": ["solenoid", "valve", "stuck", "not shifting"],
+    "summary": "Solenoid valve not shifting — carriage not responding",
+    "root_cause": "Solenoid coil failure or contaminated valve spool",
+    "solution": "Test coil resistance. Clean or replace DCV. Check for 12V signal at coil connector.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "SOL-DCV Directional Control Valve"
+  },
+  {
+    "keywords": ["hydraulic", "filter", "clogged", "indicator"],
+    "summary": "Hydraulic filter restriction indicator active",
+    "root_cause": "Filter element loaded past service interval",
+    "solution": "Replace filter element immediately. Check fluid for contamination — may need full system flush.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "FLT-HYD Hydraulic Filter"
+  },
+  {
+    "keywords": ["hydraulic", "fluid", "contaminated", "milky", "water"],
+    "summary": "Hydraulic fluid appears milky or discolored — water contamination",
+    "root_cause": "Condensation, rain ingress, or failed reservoir seal",
+    "solution": "Drain and flush hydraulic system completely. Replace filter. Refill with fresh approved fluid.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "HYD-FLUID Hydraulic Oil, FLT-HYD Filter"
+  },
+  {
+    "keywords": ["pressure", "spike", "sudden", "surge"],
+    "summary": "Sudden hydraulic pressure spike detected by DataLogger",
+    "root_cause": "Water hammer, solenoid fault, or blocked return line",
+    "solution": "Check for blocked return line. Inspect solenoid valve for proper timing. Review DataLogger pressure trace.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "SOL-DCV Directional Control Valve"
+  },
+  {
+    "keywords": ["transducer", "pressure", "wrong", "reading"],
+    "summary": "Pressure transducer reading incorrect — DataLogger mismatch",
+    "root_cause": "Transducer calibration drift or wiring fault",
+    "solution": "Zero-cal transducer per DataLogger procedure. Check wiring harness connector at transducer. Replace if drift persists.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "TRN-1000 Pressure Transducer"
+  },
+  {
+    "keywords": ["pitbull", "pressure", "low", "fusion"],
+    "summary": "PitBull machine not reaching fusion pressure specification",
+    "root_cause": "PitBull-specific hydraulic circuit issue or insert size mismatch",
+    "solution": "Verify pipe OD against PitBull insert chart. Check PB hydraulic circuit PRV setting.",
+    "urgency": "Immediate",
+    "machine": "PitBull",
+    "phase": "Fusion",
+    "parts": "HYD-PB PitBull Seal Kit, INS-PB PitBull Insert Set"
+  },
+  {
+    "keywords": ["oil", "temperature", "hot", "overheating"],
+    "summary": "Hydraulic oil temperature warning",
+    "root_cause": "Extended operation in high ambient temp, low fluid level, or clogged cooler",
+    "solution": "Allow system to cool. Check fluid level. Clean hydraulic cooler if present. Reduce duty cycle.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "HYD-FLUID Hydraulic Oil"
+  },
+  {
+    "keywords": ["carriage", "ram", "full extension", "bottomed out"],
+    "summary": "Carriage ram at full extension before proper pipe engagement",
+    "root_cause": "Pipe cut lengths too short, or incorrect setup for pipe size",
+    "solution": "Re-measure pipe cut lengths per McElroy setup chart for machine and pipe size.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["pump", "not", "starting", "prime"],
+    "summary": "Hydraulic pump not priming or building pressure at startup",
+    "root_cause": "Air in pump inlet, low fluid, or pump coupling failure",
+    "solution": "Fill reservoir to HIGH mark. Prime pump per startup procedure. Check pump coupling condition.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "PMP-HYD Hydraulic Pump"
+  },
+  {
+    "keywords": ["jaw", "clamp", "slipping", "pipe slip"],
+    "summary": "Pipe slipping in jaw clamps during fusion cycle",
+    "root_cause": "Wrong insert size, contaminated inserts, or insufficient clamp pressure",
+    "solution": "Verify insert size matches pipe OD exactly. Clean insert surfaces. Check clamp hydraulic pressure.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "INS-KIT Jaw Insert Kit"
+  },
+  {
+    "keywords": ["insert", "wrong size", "mismatch"],
+    "summary": "Wrong jaw insert size installed for current pipe OD",
+    "root_cause": "Setup error — incorrect insert selected from kit",
+    "solution": "Remove pipe and verify OD with calipers. Select correct insert from McElroy insert size chart.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "INS-KIT Jaw Insert Kit"
+  },
+  {
+    "keywords": ["guide", "rod", "scored", "scratched"],
+    "summary": "Guide rod surface scoring or wear observed",
+    "root_cause": "Abrasive dirt contamination or insufficient lubrication",
+    "solution": "Clean guide rods thoroughly. Apply McElroy approved lubricant. Check for high drag after lubrication.",
+    "urgency": "Soon",
+    "machine": "TracStar",
+    "phase": "Any",
+    "parts": "LUB-KIT Lube Kit, GBR-TS Guide Bar Set"
+  },
+  {
+    "keywords": ["clamp", "stuck", "release", "wont open"],
+    "summary": "Jaw clamp not releasing after fusion cycle",
+    "root_cause": "Hydraulic pressure trapped in clamp circuit, or mechanical latch fault",
+    "solution": "Verify clamp release valve is actuated. Check for hydraulic pressure lock. Inspect clamp pawl mechanism.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Post-Fusion",
+    "parts": ""
+  },
+  {
+    "keywords": ["tracstar", "battery", "dead", "low voltage"],
+    "summary": "TracStar battery voltage low — controls unresponsive",
+    "root_cause": "Battery discharged or battery age",
+    "solution": "Charge battery minimum 8 hours. If capacity below 80%, replace battery pack.",
+    "urgency": "Soon",
+    "machine": "TracStar",
+    "phase": "Any",
+    "parts": "BAT-TS TracStar Battery"
+  },
+  {
+    "keywords": ["hydraulic", "system", "flush", "contamination"],
+    "summary": "Hydraulic system requires full flush after major contamination event",
+    "root_cause": "Water ingress, metal contamination, or wrong fluid type added",
+    "solution": "Drain entire system. Flush with clean approved fluid. Replace all filters. Refill and cycle 10 minutes before use.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "HYD-FLUID Hydraulic Oil, FLT-HYD Filter"
+  },
+  {
+    "keywords": ["facer", "stall", "motor", "stops"],
+    "summary": "Facer stalls during shaving cycle",
+    "root_cause": "Dull blades, low hydraulic pressure to facer motor, or pipe not fully clamped",
+    "solution": "Inspect and rotate blades. Verify hydraulic pressure to facer circuit. Confirm pipe is fully clamped.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["blade", "dull", "rough face", "chitchat"],
+    "summary": "Rough or chattering pipe face after facing",
+    "root_cause": "Dull trimmer blades causing chatter marks on pipe face",
+    "solution": "Rotate blades to unused edge. If all edges dull, replace blade set before fusion.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facer", "incomplete", "shave", "ribbon", "not continuous"],
+    "summary": "Facer not producing continuous ribbon — incomplete face",
+    "root_cause": "Facer bottoming out, insufficient cut depth, or pipe misaligned",
+    "solution": "Adjust facer depth setting. Verify pipe ends are in same horizontal plane in clamps.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "chips", "contamination", "face", "debris"],
+    "summary": "PE chips or debris remaining on pipe face after facing",
+    "root_cause": "Facer not clearing chips, or chip deflector damaged",
+    "solution": "Clean pipe face with lint-free cloth before heater insertion. Never blow with compressed air — static contamination.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "alignment", "offset", "pipe", "ends"],
+    "summary": "Pipe ends not coplanar after facing — one end higher than other",
+    "root_cause": "Clamp insert size mismatch or pipe OD variance between two pipes",
+    "solution": "Verify both pipes have identical OD. Check insert sizing. Re-face after correcting clamp setup.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "INS-KIT Jaw Insert Kit"
+  },
+  {
+    "keywords": ["facer", "hydraulic", "motor", "slow"],
+    "summary": "Facer hydraulic motor running slowly",
+    "root_cause": "Low pressure to facer circuit or flow control restriction",
+    "solution": "Verify facer circuit pressure. Check flow control valve setting. Inspect motor for wear.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "blade", "holder", "loose", "vibration"],
+    "summary": "Facer blade holder loose — excessive vibration during facing",
+    "root_cause": "Mounting bolt loose or blade holder wear",
+    "solution": "Torque blade holder bolts to spec. Inspect holder for wear — replace if worn.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-HLDR Blade Holder Kit"
+  },
+  {
+    "keywords": ["facing", "gap", "between", "pipe ends", "not flush"],
+    "summary": "Gap visible between pipe ends after facing — not perfectly flat",
+    "root_cause": "Facer blades worn unevenly or facer head not perpendicular to pipe axis",
+    "solution": "Replace blades. Check facer head alignment. Verify pipe in clamps is not canted.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facer", "locked", "wont engage", "insert"],
+    "summary": "Facer not engaging between pipe ends — locked out",
+    "root_cause": "Facer safety interlock engaged or carriage not in correct position",
+    "solution": "Verify carriage is at correct facing gap position. Check facer safety interlock mechanism.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "pipe", "ovality", "out of round"],
+    "summary": "Pipe OD ovality preventing clean facing",
+    "root_cause": "Pipe deformed during storage or transport",
+    "solution": "Use pipe re-rounder tool to restore round shape before clamping and facing.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "RND-KIT Pipe Re-Rounder"
+  },
+  {
+    "keywords": ["facing", "ribbon", "thick", "uneven"],
+    "summary": "Facing ribbon uneven thickness across width",
+    "root_cause": "Pipe not level in clamps, or facer head pivot wear",
+    "solution": "Recheck pipe levelness in both jaws. Inspect facer pivot bearings for play.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "drive", "belt", "broken", "slipping"],
+    "summary": "Facer drive belt broken or slipping",
+    "root_cause": "Belt wear or mis-tension",
+    "solution": "Replace drive belt per facer service manual. Set tension to spec.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLT-FCR Facer Drive Belt"
+  },
+  {
+    "keywords": ["facer", "noise", "grinding", "bearing"],
+    "summary": "Grinding noise from facer during operation",
+    "root_cause": "Facer bearing wear or debris in blade assembly",
+    "solution": "Inspect facer bearings. Clear any debris from blade assembly. Replace worn bearings.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BRG-FCR Facer Bearing Kit"
+  },
+  {
+    "keywords": ["facing", "pipe", "contamination", "oil", "grease"],
+    "summary": "Pipe face contaminated with oil or grease after facing",
+    "root_cause": "Hydraulic fluid or lubricant on facer blades",
+    "solution": "Clean blades with IPA. Clean pipe face before proceeding. Trace and fix contamination source.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "not removing", "material", "hard pipe"],
+    "summary": "Facer struggling to remove material from harder pipe",
+    "root_cause": "Incorrect blade type for pipe material, or low facer speed",
+    "solution": "Verify blade specification for pipe material/SDR rating. Check facer drive speed.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facer", "removed", "too much", "over shaved"],
+    "summary": "Facer removing excessive material — pipe wall too thin at face",
+    "root_cause": "Facer depth set too deep or multiple facing cycles",
+    "solution": "Measure remaining pipe wall. If below minimum, cut back pipe and re-face at correct depth.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "angular", "pipe", "not square"],
+    "summary": "Faced pipe end not square to pipe axis",
+    "root_cause": "Pipe deflecting in clamp during facing or facer head misalignment",
+    "solution": "Ensure pipe is fully supported and not deflecting. Check facer head perpendicularity.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["pe", "shavings", "static", "cling"],
+    "summary": "PE shavings clinging to pipe face via static",
+    "root_cause": "Dry conditions generating static electricity",
+    "solution": "Use antistatic brush to remove shavings. Do not blow with air. Wipe with IPA.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["blade", "count", "wrong", "setup"],
+    "summary": "Wrong number of blades installed in facer head",
+    "root_cause": "Setup error — blades missing or incorrect configuration",
+    "solution": "Verify blade count and configuration per McElroy facer spec for machine model.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facer", "storage", "blades", "edge", "damaged"],
+    "summary": "Facer blade edges damaged in storage",
+    "root_cause": "Improper storage allowing blade contact",
+    "solution": "Inspect all blade edges. Replace any with chipped or rolled edges. Store in blade case.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facing", "time", "too long", "slow cycle"],
+    "summary": "Facing cycle taking excessively long to complete",
+    "root_cause": "Very dull blades, high pipe hardness, or low facer motor speed",
+    "solution": "Replace blades. Check facer hydraulic circuit pressure. Measure cycle time against McElroy spec.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": "BLD-TRM Trimmer Blades"
+  },
+  {
+    "keywords": ["facer", "insert", "gap", "too wide"],
+    "summary": "Gap between facer and pipe faces too wide — facer not reaching",
+    "root_cause": "Carriage position incorrect or wrong facer size for pipe",
+    "solution": "Adjust carriage position per McElroy facing gap specification. Verify facer model matches machine.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "motor", "reverse", "wrong direction"],
+    "summary": "Facer motor running in reverse direction",
+    "root_cause": "Motor wiring reversed during service or phase reversal",
+    "solution": "Reverse motor lead connections per wiring diagram. Verify direction before engaging pipe.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facer", "retract", "wont", "stuck in"],
+    "summary": "Facer not retracting after facing cycle",
+    "root_cause": "Hydraulic retract circuit fault or mechanical bind",
+    "solution": "Check hydraulic pressure to retract port. Inspect facer pivot and retract mechanism for bind.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["facing", "pressure", "excessive", "pipe", "deform"],
+    "summary": "Excessive facing pressure deforming thin-wall pipe",
+    "root_cause": "Facer advance pressure too high for pipe SDR rating",
+    "solution": "Reduce facer advance hydraulic pressure. Use lower pressure spec for thin-wall SDR pipe.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Facing",
+    "parts": ""
+  },
+  {
+    "keywords": ["datalogger", "bluetooth", "connection", "fail", "wont connect"],
+    "summary": "DataLogger Bluetooth connection failure",
+    "root_cause": "Tablet RAM memory loss, Bluetooth stack fault, or COM port mismatch",
+    "solution": "Reboot tablet fully. Re-pair Bluetooth. Verify COM port in DataLogger DL3 menu matches tablet assignment.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "FW-DL DataLogger Firmware"
+  },
+  {
+    "keywords": ["datalogger", "pressure", "reading", "wrong", "inaccurate"],
+    "summary": "DataLogger showing incorrect pressure values",
+    "root_cause": "Transducer calibration drift or damaged transducer cable",
+    "solution": "Run zero-cal procedure. Inspect transducer cable for damage. Replace transducer if drift persists after calibration.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "TRN-1000 Pressure Transducer"
+  },
+  {
+    "keywords": ["datalogger", "memory", "full", "storage"],
+    "summary": "DataLogger storage full — cannot record new joints",
+    "root_cause": "Archive backlog not cleared",
+    "solution": "Archive all completed joint reports to McElroy Vault cloud. Clear device storage after verified backup.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["datalogger", "firmware", "update", "outdated"],
+    "summary": "DataLogger firmware update available or required",
+    "root_cause": "Outdated firmware causing compatibility issues",
+    "solution": "Update firmware via McElroy Connect app before starting job. Verify version in device settings.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "FW-DL DataLogger Firmware"
+  },
+  {
+    "keywords": ["joint", "report", "failed", "parameter", "out of range"],
+    "summary": "Joint report flagging failed fusion parameters",
+    "root_cause": "One or more fusion parameters exceeded spec limits",
+    "solution": "Do not move pipe. Record joint number and failure parameter. Notify QC supervisor for disposition decision.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Post-Fusion",
+    "parts": ""
+  },
+  {
+    "keywords": ["vault", "sync", "fail", "upload", "cloud"],
+    "summary": "Joint reports failing to sync to McElroy Vault",
+    "root_cause": "No cellular/WiFi signal, expired Vault subscription, or app token expired",
+    "solution": "Verify network connectivity. Re-authenticate Vault account. Sync when signal available — data is stored locally.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["fusion", "aborted", "open time", "close time", "exceeded"],
+    "summary": "Fusion cycle aborted — open or close time exceeded",
+    "root_cause": "Operator too slow on heater removal, or carriage mechanical issue causing slow closure",
+    "solution": "Review DataLogger time stamp for each phase. Practice transition if operator speed issue. Inspect carriage if mechanical.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Fusion",
+    "parts": ""
+  },
+  {
+    "keywords": ["datalogger", "battery", "dead", "low"],
+    "summary": "DataLogger tablet battery dead or critically low",
+    "root_cause": "Tablet not charged overnight",
+    "solution": "Charge tablet minimum 4 hours. Carry USB power bank on job site. Do not start fusion without charged DataLogger.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "BAT-DL DataLogger Battery"
+  },
+  {
+    "keywords": ["datalogger", "app", "crash", "freeze"],
+    "summary": "DataLogger app crashing or freezing during fusion",
+    "root_cause": "Software bug, low tablet memory, or incompatible OS version",
+    "solution": "Close background apps. Restart DataLogger app. Update app if update available. Contact McElroy support if persists.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["transducer", "cable", "damaged", "kinked"],
+    "summary": "Pressure transducer cable damaged or kinked",
+    "root_cause": "Physical damage from carriage pinch or field abuse",
+    "solution": "Replace transducer cable. Route replacement cable away from moving carriage components.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "TRN-1000 Pressure Transducer"
+  },
+  {
+    "keywords": ["datalogger", "time", "clock", "wrong", "date"],
+    "summary": "DataLogger showing incorrect date or time on joint reports",
+    "root_cause": "RTC battery dead or timezone not set",
+    "solution": "Set correct date, time, and timezone in DataLogger settings. Replace RTC coin cell if setting won't hold.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["datalogger", "operator", "id", "required"],
+    "summary": "DataLogger requiring operator ID before allowing fusion",
+    "root_cause": "Operator credential not entered or expired",
+    "solution": "Enter valid operator ID. Verify McElroy University certification is current for operator.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["joint", "number", "duplicate", "already used"],
+    "summary": "Duplicate joint number error in DataLogger",
+    "root_cause": "Job file not incremented correctly or joint number manually re-entered",
+    "solution": "Check joint number sequence. Advance to next unused number. Do not reuse joint numbers.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["datalogger", "heater", "not logged", "joint report", "logging"],
+    "summary": "Heater temperature not being logged in joint report",
+    "root_cause": "RTD not connected to DataLogger or sensor fault",
+    "solution": "Verify RTD sensor connection to DataLogger. Check sensor reading in live data screen.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "SNS-RTD RTD Sensor"
+  },
+  {
+    "keywords": ["datalogger", "report", "export", "pdf", "print"],
+    "summary": "Unable to export or print joint reports from DataLogger",
+    "root_cause": "Printer not paired or PDF export format error",
+    "solution": "Verify Bluetooth printer pairing. Use Vault cloud export as alternative. Update DataLogger app.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["pipe", "contamination", "dirt", "mud", "face"],
+    "summary": "Pipe face or bore contaminated with field debris",
+    "root_cause": "Site contamination — mud, dirt, water, or debris",
+    "solution": "Wipe pipe face with IPA and lint-free cloth. Install end caps on pipe bore immediately after cutting.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["pipe", "ovality", "deformed", "out of round"],
+    "summary": "Pipe ovality preventing proper clamping or facing",
+    "root_cause": "Pipe deformed during storage, shipping, or bending",
+    "solution": "Re-round pipe with McElroy pipe re-rounder tool. Measure OD after re-rounding before inserting in machine.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": "RND-KIT Pipe Re-Rounder"
+  },
+  {
+    "keywords": ["alignment", "angular", "lateral", "pipe", "misaligned"],
+    "summary": "Pipe ends misaligned — angular or lateral offset visible",
+    "root_cause": "Pipe not supported or clamped straight",
+    "solution": "Support pipe with appropriate rollers/stands. Verify co-linear alignment in both planes before fusion.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["weather", "rain", "moisture", "wet"],
+    "summary": "Rain or moisture exposure risk during fusion",
+    "root_cause": "Unprotected field conditions",
+    "solution": "Erect weather shield over fusion zone. Never fuse with visible moisture on pipe face or heater plate.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["pm", "maintenance", "service", "overdue", "hours"],
+    "summary": "Preventive maintenance interval exceeded",
+    "root_cause": "Maintenance schedule not followed",
+    "solution": "Schedule PM service with certified technician. Document in machine service record.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": "PM-KIT Full PM Service Kit"
+  },
+  {
+    "keywords": ["machine", "transport", "drop", "damage"],
+    "summary": "Machine suspected of transport damage",
+    "root_cause": "Drop or impact during shipping or site transport",
+    "solution": "Perform full inspection: hydraulic lines, sensors, structural frame, heater connections before use.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["calibration", "zero", "required", "startup"],
+    "summary": "Machine zero calibration required at job start",
+    "root_cause": "Calibration procedure skipped",
+    "solution": "Run drag calibration and sensor zero procedure via DataLogger before first fusion of each shift.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Setup",
+    "parts": ""
+  },
+  {
+    "keywords": ["electrofusion", "ef", "resistance", "out of spec"],
+    "summary": "Electrofusion coupling resistance reading out of specification",
+    "root_cause": "Wrong coupling for pipe SDR, damaged coupling terminals, or controller fault",
+    "solution": "Verify coupling barcode scan matches pipe spec. Check terminal connections. Test controller output voltage.",
+    "urgency": "Immediate",
+    "machine": "All",
+    "phase": "EF Fusion",
+    "parts": "EF-CTL EF Controller"
+  },
+  {
+    "keywords": ["operator", "procedure", "error", "wrong"],
+    "summary": "Operator procedure deviation identified by DataLogger",
+    "root_cause": "Insufficient training or deviation from McElroy University certified procedure",
+    "solution": "Review McElroy University procedure for pipe size and material. Retrain operator before next fusion.",
+    "urgency": "Soon",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  },
+  {
+    "keywords": ["unknown", "general", "anomaly", "no match"],
+    "summary": "General machine anomaly — no specific KB match",
+    "root_cause": "Unknown or combination fault",
+    "solution": "Document all symptoms precisely. Contact McElroy field service with machine serial number and DataLogger export.",
+    "urgency": "Monitor",
+    "machine": "All",
+    "phase": "Any",
+    "parts": ""
+  }
+]

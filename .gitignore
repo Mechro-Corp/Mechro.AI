@@ -1,8 +1,10 @@
 # System Files
+
 .DS_Store
 Thumbs.db
 
 # VS Code / IDE
+
 .vscode
 .idea
 .fleet
@@ -11,13 +13,33 @@ Thumbs.db
 .settings
 
 # Logs
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
 # Workspace
+
 .gemini
 .antigravity
 logs/
 mechro_agent
 mechro-clang/mechro_agent
+
+# Runtime database
+
+data.json
+
+# Compiled binaries
+
+mechro-clang/mechro_agent_cpp
+
+# Backup files
+
+mechro-clang/agent.c.bak
+
+# API keys — NEVER commit
+
+.env
+.env.local
+.env.production
